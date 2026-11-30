@@ -222,7 +222,7 @@ quiz(caption = 'Test Your Understanding',
 
 ## Power Analyses
 
-In this course, we'll be using [WebPower](https://webpower.psychstat.org/wiki/models/index) to conduct power analyses. We'll begin to conduct power analyses when we run specific statistical tests. Today, focus on improving your understanding of the concept of statistical power. Have a look at the following power curves and spend some time trying to interpret them.
+In this course, we'll be using the `pamlj` package in jamovi to conduct power analyses. We'll begin to conduct power analyses when we run specific statistical tests. Today, focus on improving your understanding of the concept of statistical power. Have a look at the following power curves and spend some time trying to interpret them.
 
 ```{r, echo = F, fig.width = 8, fig.height=4}
 
@@ -365,22 +365,24 @@ datInfo %>%
 + [ ] $\ $ Download this week's lab data, 'StatisticalBasics_LabData.csv'
 + [ ] $\ $ Move it to your course folder and open it with jamovi.
 + [ ] $\ $ Check each variable's measurement type and correct if necessary
++ [ ] $\ $ Reorder the ordinal variables as needed (the level at the top should reflect the lowest, or baseline, level)
 
 </div>
 
 ```{r accessData, echo = FALSE}
 quiz(caption = 'Check Your Understanding',
-     question('Which of the following "Measure" values used by SPSS reflects categorical data? Please select all that apply.',
+     question('Which of the following "Measure type" values used by jamovi reflects categorical data? Please select all that apply.',
               answer('Nominal', correct = T),
               answer('Ordinal', correct = T),
-              answer('Scale'),
-              message = 'Scale can be used for both types of continuous data (ratio and interval scales of measurement), but categorical variables are split into nominal and ordinal measures. Remember that nominal data reflect purely independent categories, but ordinal data have some sort of implied order (e.g. Likert Scale data, level of education).'))
+              answer('Continuous'),
+              answer('ID'),
+              message = 'Continuous can be used for both types of continuous data (ratio and interval scales of measurement), but categorical variables are split into nominal and ordinal measures. Remember that nominal data reflect purely independent categories, but ordinal data have some sort of implied order (e.g. Likert Scale data, level of education). The ID option should be used to indicate the participant ID, if it exists in the dataset.'))
 ```
 
 <div class="container">
 <details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for a hint </span></summary>
 
-Check under the *File* tab in SPSS to open the data. Use the *Variable View* in the main data window to adjust each variable's measurement type. Do the labels used by SPSS match the scales of measurement expected (i.e. nominal, ordinal, ratio, interval?) Note that *Scale* is SPSS's label for both ratio and interval data.
+To import data into jamovi, click the three horizontal lines on the left and select 'Open'. Once the data are imported, use the *Variable* tab in jamovi to find variable-specific information, such as 'Measure type'. Do the labels automatically assigned by jamovi match the scales of measurement expected (i.e. nominal, ordinal, ratio, interval)?
 
 </details>
 </div>
@@ -389,28 +391,36 @@ Check under the *File* tab in SPSS to open the data. Use the *Variable View* in 
 
 <div class="container">
 <details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for the solution </span></summary>
-Click *Open* under the **File** tab.  Navigate to the folder where you've stored  'Week2LabData.sav' and select the file. Once data have been imported, check the measure type in the *Variable View* tab:
+Click the three horizontal lines on the left of the jamovi window and select *Open*. Click 'Browse' and navigate to the folder where you've stored  'StatisticalBasics_LabData.csv' and select the file. Once data have been imported, use the *Variable* tab in jamovi to find each variable's measure type. After clicking the variable tab, double-click a variable name to open a subtab with the relevant information.
 
 ```{r, echo = F, out.width='75%', fig.align='center'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/spss_varView.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/statisticalBasics_varView.png')
 ```
 
-SPSS labels the data as:
+jamovi labels the data as:
 
 **Nominal:** data that fall into discrete categories that have no information regarding order (e.g., eye colour)
 **Ordinal:** data that fall into discrete categories that have some kind of meaningful ordering information (e.g. Likert Scale responses)
-**Scale:** continuous/numerical data; data have some kind of numeric relationship and could technically be measured to infinite decimal places, if the measurement was capable of doing so.
+**Continuous:** continuous/numerical data; data have some kind of numeric relationship and could technically be measured to infinite decimal places, if the measurement was capable of doing so.
+**ID:** the variable that contains participant ID information
 
 
 To adjust the measure type, select the Measure box for a single variable and click the arrow that appears.
 
-* `ID` is represented as a number, but there really is no numeric relationship between the numbers (e.g. someone with an ID = 40 didn't complete the study in twice the time of someone with an ID = 20). Technically, the IDs are ordered based on when they completed the study, but because this information isn't meaningful in the context of our analysis, this is considered a 'Nominal' variable.
+* `ID` was imported as continuous, but it can be changed to ID.
 
-* `AgeBracket` is ordinal. Because age was measured as brackets rather than raw numbers, it cannot be considered continuous. However, the brackets do give us a sense of the order; someone in the first age bracket is younger than those in the second and third brackets. 
+* `AgeBracket` and `Educational` are ordinal. Because age was measured as brackets rather than raw numbers, it cannot be considered continuous. However, the brackets do give us a sense of the order; someone in the first age bracket is younger than those in the second and third brackets. It is similar with Education - someone who has an MSc has more education than someone in Undergrad.
 
-* `SAB`, `Gender`, `Ethnicity`, and `Education` are all nominal. They can be captured in discrete categories and there is no inherent order.
+* `SAB`, `Gender`, and `Ethnicity` are all nominal. They can be captured in discrete categories and there is no inherent order.
 
 * `Perfectionism`, `SelfConstrual` and `ACG` are all 'Scale' variables. There is a meaningful numeric relationship between the values. 
+
+To reorder the ordinal variables, select the variable and use the arrows next to the 'Levels' box to place the lowest level at the top and the highest level at the bottom.
+
+
+```{r, echo = F, out.width='75%', fig.align='center'}
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/statisticalBasics_varLevels.png')
+```
 
 </details>
 
@@ -418,9 +428,9 @@ To adjust the measure type, select the Measure box for a single variable and cli
 
 </br>
 
-## Using SPSS - Adding Labels
+## jamovi - Adding Labels
 
-Often, categorical data may be represented as a number. In today's example, the gender variable consists of 4 values which represent the different groups that participated in the study. Instead of recording gender as a character label, participants were given a number to reflect their gender group. However, it is important to always include a coding key, so that anyone who works with the data will know how to interpret the numeric labels used and can make appropriate interpretations. SPSS also uses the provided labels in its output, so it can be very helpful when interpreting the results.
+Often, categorical data may be represented as a number. In today's example, the gender variable consists of 4 values which represent the different groups that participated in the study. Instead of recording gender as a character label, participants were given a number to reflect their gender group. However, it is important to always include a coding key, so that anyone who works with the data will know how to interpret the numeric labels used and can make appropriate interpretations. jamovi also uses the provided labels in its output, so it can be very helpful when interpreting the results.
 
 ### Your Task 
 <div class='nobullet'>
@@ -433,7 +443,7 @@ Often, categorical data may be represented as a number. In today's example, the 
 <div class="container">
 <details><summary><span style = "font-weight: bold; font-size: 16pt">Click here for a hint </span></summary>
 
-This should also be done in *Variable View*. The column names may seem a bit misleading; you won’t use the ‘Label’ column for this task, but the 'Values' column.
+This should also be done in the *Variables* tab. You can enter information about each level in the 'Levels' box for the relevant variable.
 
 </details>
 </div>
@@ -443,37 +453,38 @@ This should also be done in *Variable View*. The column names may seem a bit mis
 <div class="container">
 <details><summary><span style = "font-weight: bold; font-size: 16pt">Click here for the solution </span></summary>
 
-To associate a label with each value of a variable, you'll use the **Values** column under the *Variable View* tab. Select the Gender x Values cell and click the dots to bring up the *Value Labels* box. 
+To associate a label with each value of a variable, you'll continue to use the *Variables* tab. Select the Gender variable and click the first value (1) in the 'Levels' box. Type 'Female'. You'll notice that although you've renamed the level, the original value is still maintained (see the small '1' in the corner of the tab). However, now the label 'Female' is associated with this level, and any output will refer to this level as 'Female' instead of '1'. 
 
-Use the $+$ to add a new label. In the Value column, type the value **exactly as it is recorded in your data.** In the Label column, add the label you would like to associate with that specific value. Continue adding labels using  $+$ until you've labeled all values in the Gender column.
+Continue adding labels until you've labeled all values in the Gender column.
 
 ```{r, echo = F, out.width='75%', fig.align='center'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/spss_valueLabs.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/StatisticalBasics_valueLabs.png')
 ```
-
-Click 'OK'. If you've done this properly, you'll see that each numeric value is now associated with a character label.
 
 </details>
 </div>
 
 </br>
 
-## Using SPSS - Inspecting Distributions
+## jamovi - Distributions & Descriptives
 
-Before doing any sort of analysis, it's important to first check the data to make sure everything is as expected. With categorical data, one way to do this is to inspect the frequency and spread of observations in each group. This allows the following to be checked:
+Before doing any sort of analysis, it's important to first check the data to make sure everything looks as expected. One way to do this is to inspect the frequency and spread of observations. This allows the following to be checked:
 
 + Are observations distributed as expected?
 + Are there any missing datapoints?
 + (In categorical variables) Are there any groups with a limited number of observations?
 + (In continuous variables) Are there extreme or impossible values?
 
+You should also compute descriptive data for continuous variables. For normally distributed continuous variables, the mean, standard deviation, and maximum/minimum are helpful. For skewed data, the median and IQR may be more approriate. For categorical data, the frequency of participants in each category is typically sufficient.
+
 
 ### Your Tasks
 
 <div class='nobullet'>
 
-+ [ ] $\ $ Check the distribution of your categorical variables using a frequency table and/or a figure
-+ [ ] $\ $ Check the distribution of your continuous variables using figures
++ [ ] $\ $ Check the distribution of the categorical variables using a frequency table and/or a figure
++ [ ] $\ $ Check the distribution of the continuous variables using figures
++ [ ] $\ $ Compute the appropriate descriptive statistics for the continuous variables.
 
 </div>
 
@@ -523,7 +534,7 @@ quiz(caption = 'Check Your Results',
 <div class="container">
 <details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for a hint </span></summary>
 
-You'll find what you need under the *Analyze* tab. You can use Bar Charts to visualise the distribution of categorical data. For continuous data, you'll need to use histograms.
+You'll find what you need under *Analyses>Exploration>Descriptives*. You should use Bar Charts to visualise the distribution of categorical data. For continuous data, you'll need to use histograms.
 
 </details>
 </div>
