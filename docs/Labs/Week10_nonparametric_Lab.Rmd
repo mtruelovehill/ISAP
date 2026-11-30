@@ -14,10 +14,10 @@ library(learnr)
 pacman::p_load('tidyverse', 'kableExtra', 'shiny')
 
 
-baseColor <- '#F28157'
-accent1 <- '#F2B66D'
-accent3 <- '#30726E'
-accent4 <- '#008290'
+baseColor <- '#CD826E'
+accent1 <- '#BB5A73'
+accent2 <- '#DFAA73'
+accent3 <- '#F0D264'
 ```
 
 
@@ -66,6 +66,26 @@ datInfo %>%
 </div>
 
 
+<div class="container">
+<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for a hint </span></summary>
+
+Although you will be using nonparametric measures, your general hypotheses will be consistent with those of the corresponding parametric test.
+
+</details>
+</div>
+</br>
+
+<div class="container">
+<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for the solution </span></summary>
+
+1. Teenagers will drive more safely when they are driving a parent's car compared to when they are driving their own car.
+
+2. Passenger type will affect teenage drivers' safety ratings. Specifically, teenagers will drive more safely when they are driving with their parent as compared to when they are driving by themselves or with a friend.
+
+</details>
+</div>
+</br>
+
 ```{r selectingTest, echo = F}
 quiz(caption = 'Check Your Understanding',
      question('Which test should be used to investigate research question 1?',
@@ -112,26 +132,6 @@ quiz(caption = 'Check Your Understanding',
               message = "As the outcome variable is measured on an ordinal scale, a parametric test is not appropriate. The researcher is comparing 3 independent groups, so a Kruskal-Wallis test should be used."))
 ```
 
-<div class="container">
-<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for a hint </span></summary>
-
-Although you will be using nonparametric measures, your general hypotheses will be consistent with those of the corresponding parametric test.
-
-</details>
-</div>
-</br>
-
-<div class="container">
-<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for the solution </span></summary>
-
-1. Teenagers will drive more safely when they are driving a parent's car compared to when they are driving their own car.
-
-2. Passenger type will affect teenage drivers' safety ratings. Specifically, teenagers will drive more safely when they are driving with their parent as compared to when they are driving by themselves or with a friend.
-
-</details>
-</div>
-</br>
-
 
 ## Descriptive Data
 
@@ -168,7 +168,7 @@ For the descriptive statistics, navigate to *Analyze>Descriptive Statistics>Expl
 You can find the median and IQR for `OwnCar` here:
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_ownCarDesc.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_ownCarDesc.png')
 ```
 
 Check the next box for the values for the `Passenger` variable.
@@ -222,17 +222,17 @@ Independence is accounted for during study design. To check homogeneity of varia
 To check the histograms and Q-Q plots of the dependent variable separated by Group, click *Analyze > Descriptive Statistics > Explore* and add the dependent variable, `SafetyRating`,  to the 'Dependent List' box and the independent variable, `OwnCar`, to the Factor List box. At the bottom, change the 'Display' setting from 'Both' to 'Plots'. Click 'Plots', deselect 'Stem-and-Leaf' and select 'Histograms' instead. Tick the box that says 'Normality Plots with Tests'. Then click the *Untransformed* option under 'Spread vs Level with Levene Test'. Click 'Continue', then 'OK'.
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_parentCarHist.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_parentCarHist.png')
 
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_ownCarHist.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_ownCarHist.png')
 ```
 
 Here, `SafetyRating` is definitely negatively skewed, particularly in the group that drives their own car. This is evidence of a significant normality violation.
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_parentCarQQ.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_parentCarQQ.png')
 
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_ownCarQQ.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_ownCarQQ.png')
 ```
 
 Inspecting the Q-Q plots, note that the points curve around the line across the entire range of data. This further confirms that normality has been violated, particularly in the group that drives their own car. 
@@ -242,7 +242,7 @@ As independence should be accounted for through study design (and cannot be adju
 Have a look at the boxplot to evaluate homogeneity of variance. If the boxes in the boxplot are approximately the same size, it would give confidence that this assumption has been met.
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_ownershipBoxplot.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_ownershipBoxplot.png')
 ```
 
 In this case, there is more variance in `SafetyRating` in the group that drives their own car compared to the group that drives their parent's. 
@@ -250,7 +250,7 @@ In this case, there is more variance in `SafetyRating` in the group that drives 
 Next, check the results from Levene's test to confirm. Check the line that says 'Based on Mean' and evaluate the 'Sig.' column. With $\alpha$ = .05, `SafetyRating` violates the assumption of equal variances, as $p$ = .006, which is lower than the $\alpha$ threshold. 
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_ttestLevene.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_ttestLevene.png')
 ```
 
 <br>
@@ -260,21 +260,21 @@ knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10
 To check assumptions for RQ2, navigate to *Analyze > Descriptive Statistics > Explore*. Keep `SafetyRating`, in the 'Dependent List' box and swap the independent/grouping variable to `Passenger`, in the 'Factor List' box. All other options should stay the same.
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_selfHist.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_selfHist.png')
 
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_parentHist.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_parentHist.png')
 
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_friendHist.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_friendHist.png')
 ```
 
 As before, `SafetyRating` within each group does not appear to follow a normal distribution. The Q-Q plots support this:
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_selfQQ.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_selfQQ.png')
 
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_parentQQ.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_parentQQ.png')
 
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_friendQQ.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_friendQQ.png')
 ```
 
 Here, `SafetyRating` is definitely negatively skewed, particularly in the group that drives their own car. This is evidence of a significant normality violation.
@@ -284,7 +284,7 @@ As before, we'll assume independence is met in this example.
 Check the boxplot to evaluate homogeneity of variance.
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_passengerBoxplot.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_passengerBoxplot.png')
 ```
 
 In this case, there is less variance in `SafetyRating` in the group that drives with their friends compared to the group that drives with their parents. 
@@ -292,7 +292,7 @@ In this case, there is less variance in `SafetyRating` in the group that drives 
 The results from Levene's test further confirm this. With $\alpha$ = .05, `SafetyRating` violates the assumption of equal variances, as $p$ = .011. 
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_ANOVAlevene.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_ANOVAlevene.png')
 ```
 
 </details>
@@ -342,7 +342,7 @@ To perform a nonparametric test, navigate to *Analyze>Nonparametric Tests>Indepe
 Navigate to *Analyze>Nonparametric Tests>Independent Samples...*. Click the 'Fields' tab at the top of the box that appears. Add `SafetyRating` to the 'Test Fields' box and `OwnCar` to the 'Groups' box. Then click 'Run' at the bottom. This option automatically detects the levels in your variable and chooses the corresponding test (in this case, the Mann-Whitney U test)
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_mwTest.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_mwTest.png')
 ```
 
 The output of a Mann-Whitney U test is not based on a comparison of the mean values of each group, but the mean rank of the values in the group. The group with the highest `SafetyRating` values overall will also have the highest mean rank. In this case, the safety ratings of teenagers driving their parent's car were ranked higher than the safety ratings than those driving their own car. The associated $p$-value is .022, which is lower than the $\alpha$ threshold of .05, so this difference is considered significant. 
@@ -396,7 +396,7 @@ As in the previous analysis, navigate to *Analyze>Nonparametric Tests>Independen
 As before, navigate to *Analyze>Nonparametric Tests>Independent Samples...*. Click the 'Fields' tab at the top of the box that appears. Swap `OwnCar` with `Passenger` in the 'Groups' box, then click 'Run'.
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_kwTest.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_kwTest.png')
 ```
 
 Like the Mann-Whitney U test, the Kruskal-Wallis test is not based on a comparison of the mean values of each group, but the mean rank of the values in the group. Here, there was a significant difference in ranking distributions between the three passenger groups, indicated by the $p$-value of .026.
@@ -404,7 +404,7 @@ Like the Mann-Whitney U test, the Kruskal-Wallis test is not based on a comparis
 A posthoc Dunn's test is also run automatically, allowing you to probe this effect further:
 
 ```{r, echo = F, fig.align= 'center', out.width='75%'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/week10_pwc.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/nonparametric_pwc.png')
 ```
 
 Note that the $p$-values have been adjusted for multiple corrections here. The posthoc test shows that there's a significant difference in `SafetyRatings` when teenagers drive with a friend vs a parent, but no significant differences in the other comparisons.
@@ -430,19 +430,4 @@ There are many ways you could write this up, but you'll need to at least include
 + p-values
 
 Note that when reporting statistics that include brackets (e.g., those that reference degrees of freedom), separate them from the text using a comma. When reporting statistics that do not include brackets, separate them from text using brackets.
-
-<div class="container">
-<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for the solution </span></summary>
-
-*Note that this report is not entirely complete; there is no description of the sample. You can find examples of this in previous labs*
-
-In this analysis, we tested how driver safety ratings were affected when teenagers were driving their own car, as compared to driving their parents. Additionally, we investigated whether the identity of the passenger affected how safely a teenager drove.Visual assessment of histograms and Q-Q plots indicated that the safety ratings were not normally distributed. Additionally, homogeneity of variance (as assessed through visual assessment of the boxplot and confirmed via Levene's test) was violated. Due to these violations, we used nonparametric assessments to test our hypotheses. Tests were evaluated at an $\alpha$ threshold of .05.
-
-A Mann-Whitney U test indicated that teenagers who drove their own cars had significantly lower safety ratings (median = 71.31, IQR = 21.28) than those who drove their parents ($U$ = 295.50, $p$ = .022; median = 77.49, IQR = 13.00). 
-
-A Kruskal-Wallis test showed that passenger type significantly affected safety ratings, $H$(2) = 7.31, $p$ = .026. Posthoc effects were evaluated using Dunn's test; Bonferroni corrections were applied to adjust for multiple comparisons. These indicated that teenagers drove significantly more safely when they were driving with their parents (median = 78.04, IQR = 12.96) than with their friends ($p_{adjusted}$ = .022, median = 70.36, IQR = 23.17). There was no significant difference in their safety when they were driving with their parents or by themselves ($p_{adjusted}$ = .285, median = 73.95, IQR = 16.44). There was also no significant difference in their driving safety when they were by themselves or with their friends ($p$ = .945). 
-
-</details>
-</div>
-</br>
 
