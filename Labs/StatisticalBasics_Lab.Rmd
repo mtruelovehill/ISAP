@@ -482,7 +482,7 @@ You should also compute descriptive data for continuous variables. For normally 
 
 <div class='nobullet'>
 
-+ [ ] $\ $ Check the distribution of the categorical variables using a frequency table and/or a figure
++ [ ] $\ $ Check the distribution of the categorical variables using a frequency table and a figure
 + [ ] $\ $ Check the distribution of the continuous variables using figures
 + [ ] $\ $ Compute the appropriate descriptive statistics for the continuous variables.
 
@@ -515,7 +515,7 @@ ggplot(freqDat, aes(Histogram)) + geom_histogram(fill = accent1, color=baseColor
 quiz(caption = 'Check Your Results',
      question_numeric("How many datapoints do you have for the gender variable?",
               answer(251, correct=T),
-              message = 'There are 251 participants with gender data. Although there are 373 participants total, 122 of them are missing gender data'),
+              message = 'There are 251 participants with gender data. Although there are 373 participants total, 122 of them are missing gender data. You can find this information by making sure both "N" and "Missing" are ticked in the "Statistics" dropdown tab.'),
      question_numeric("How many participants in the sample have a PhD or other professional qualification?",
               answer(6, correct=T),
               message = 'There are 6 participants with a PhD or other professional degree in this sample.'),
@@ -527,7 +527,27 @@ quiz(caption = 'Check Your Results',
      question('True or False: No participants scored above 175 on the self-construal scale.',
               answer('True'),
               answer('False', correct = T),
-              message = 'The histogram and maximum value indicates that at least one participant achieved a score higher than 175')
+              message = 'The histogram and maximum value indicates that at least one participant achieved a score higher than 175'),
+     question("Which of the following central tendency measures could be used to describe Self-Construal? Please select all that apply.",
+              answer("Mean", correct = T),
+              answer("Median", correct = T),
+              answer('Mode', correct = T),
+              message = 'All of the above could technically be used to describe the Self-Construal variable. However, it is most common to use the mean, as it includes information from each observation.'),
+     question("Which of the following central tendency measures could be used to describe gender?",
+              answer("Mean"),
+              answer("Median"),
+              answer('Mode', correct = T),
+              message = 'As a categorical variable, there is no numeric relationship between values in the gender variable. Therefore, 
+              the mode is the only measure of central tendency that is appropriate to describe this variable'),
+     question_numeric("What is the average score on the Aggression Questionnaire? Please round your answer to two decimal places.",
+              answer(87.90, correct=T),
+              message = 'The average score on the Agression Questionnaire is 87.90.'),
+     question_numeric("What is the lowest perfectionism score in this sample?",
+              answer(16, correct=T),
+              message = 'The lowest perfectionism score in this sample is 16.'),
+     question_numeric("What is the standard deviation of the self-construal variable? Please round your answer to two decimal places.",
+              answer(12.79, correct=T),
+              message = 'The standard deviation of the age variable is 12.79.')
      )
 ```
 
@@ -545,105 +565,40 @@ You'll find what you need under *Analyses>Exploration>Descriptives*. You should 
 
 <span style = "font-weight: bold; font-size: 14pt">Categorical Variables </span>
 
-Select *Analyze>Descriptives>Frequencies*. Select `AgeBracket`,`SAB`, `Gender`, `Ethnicity`, and `Education` and use the arrow to move them into the Variable box. Make sure 'Display frequency tables' is checked. To also produce a bar chart, select 'Charts...' and choose 'Bar charts.'
+Select *Analyses>Exploration>Descriptives*. Move `AgeBracket`,`SAB`, `Gender`, `Ethnicity`, and `Education` into the 'Variables' box. Make sure 'Frequency tables' is ticked. Open the statistics drop-down tab and untick everything except 'N' and 'Missing', which can be used to evaluate the number of participants with missing data for each variable. To also produce a bar chart, select the 'Plots' dropdown and choose 'Bar plot'
 
 </br>
 
 ```{r, echo = F, out.width='75%', fig.align= 'center'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/spss_freqTable.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/StatisticalBasics_freqOptions.png')
 ```
 
-The output shows the number of participants in each category, as well as the proportions and total values overall. If you added the labels for `Gender` properly, the table will use them rather than the original numbered data, allowing for ease of interpretation.
+The output shows the number of participants in each category, as well as the proportions and total values overall. If you added the labels for `Gender` properly, the table will use them rather than the original numbered data, allowing for ease of interpretation. See a sample of the expected frequency table output below:
 
 ```{r, echo = F, out.width='75%', fig.align= 'center'}
-knitr::include_graphics('https://mtruelovehill.github.io/PRM/Labs/images/spss_freqOutput.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/StatisticalBasics_freqOutput.png')
 ```
 
+To make sure the output for the categorical variables is retained, click out of the output before starting on the continuous variables.
 
 </br>
 <span style = "font-weight: bold; font-size: 14pt">Continuous Variables </span>
 
-Select *Analyze>Descriptives>Frequencies*. Select `Perfectionism`, `SelfConstrual`, and `AGQ` and move them into the 'Variable' box. Uncheck 'Display frequency tables' unless you want to produce massive, unnecessary tables. To produce histograms, select 'Charts...' and choose 'Histograms'. You'll get a histogram for each variable:
+Select *Analyses>Exploration>Descriptives*. Select `Perfectionism`, `SelfConstrual`, and `AGQ` and move them into the 'Variables' box. All the relevant descriptive statistics are selected by default: 
 
 ```{r, echo = F, out.width='75%', fig.align= 'center'}
-knitr::include_graphics('https://mtruelovehill.github.io/PRM/Labs/images/spss_histogram.png')
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/StatisticalBasics_descriptives.png')
 ```
 
-Note that you can also produce all plots using the *Graphs* button in the toolbar. 
+Next, open the 'Plots' drop-down and select 'Histogram' (you can also select 'density' to overlay the density line):
+
+```{r, echo = F, out.width='75%', fig.align= 'center'}
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/StatisticalBasics_histogram.png')
+```
 
 
 </details>
 </div>
-</br>
-
-## Using SPSS - Descriptives
-
-When preparing to perform analysis, one of the most important steps is to check the descriptive statistics of your variables. These values are useful summary metrics and may provide insight into patterns in your data.
-
-### Your Tasks
-
-<div class='nobullet'>
-+ [ ] $\ $ Check the appropriate measure of central tendency for ordinal and continuous
-+ [ ] $\ $ Check the standard deviation of continuous variables
-+ [ ] $\ $ Check the minimum and maximum values of continuous variables
-
-</div>
-
-```{r desc1, echo = FALSE}
-quiz(caption = 'Check Your Results',
-     question("Which of the following central tendency measures could be used to describe age? Please select all that apply.",
-              answer("Mean", correct = T),
-              answer("Median", correct = T),
-              answer('Mode', correct = T),
-              message = 'All of the above could technically be used to describe the Age variable. However, it is most common to use the
-              mean, as it includes information from each observation.'),
-     question("Which of the following central tendency measures could be used to describe gender?",
-              answer("Mean"),
-              answer("Median"),
-              answer('Mode', correct = T),
-              message = 'As a categorical variable, there is no numeric relationship between values in the gender variable. Therefore, 
-              the mode is the only measure of central tendency that is appropriate to describe this variable'),
-     question_numeric("What is the average score on the Aggression Questionnaire? Please round your answer to two decimal places.",
-              answer(87.90, correct=T),
-              message = 'The average social perception scale score is 87.90.'),
-     question_numeric("What is the lowest perfectionism score in this sample?",
-              answer(16, correct=T),
-              message = 'The lowest perfectionism score in this sample is 16.'),
-     question_numeric("What is the standard deviation of the self-construal variable? Please round your answer to two decimal places.",
-              answer(12.79, correct=T),
-              message = 'The standard deviation of the age variable is 12.79.')
-)
-```
-
-<div class="container">
-<details><summary><span style = "font-weight: bold; font-size: 16pt">Click here for a hint </span></summary>
-
-Use *Analyze>Descriptive Statistics>Frequencies* to check your descriptives. If you need a refresh on measures of central tendency and standard deviation, see [these slides](https://mtruelovehill.github.io/PRM/Lectures/Week01_ExploringData_Lecture.html).
-
-</details>
-</div>
-</br>
-
-<div class="container">
-<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for the solution </span></summary>
-Select *Analyze>Descriptive Statistics>Frequencies*, then add the variables of interest into the 'Variable(s)' box. Click 'Statistics' and select the options that you need.
-
-Note that ordinal variables should only be described using either mode or median. In the case of `AgeBracket`, mode is most appropriate. However, ordinal likert-scale variable can be described using their median. 
-
-```{r, echo = F, out.width='75%', fig.align='center'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/spss_catDesc.png')
-```
-
-The continuous variables can be described using all 3 measures of central tendency, but as long as they are normally distributed, mean is almost always the most appropriate and useful. SD, minimum, and maximum can also be checked here.
-
-```{r, echo = F, out.width='75%', fig.align='center'}
-knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/spss_contDesc.png')
-```
-
-</details>
-
-</div>
-
 </br>
 
 ## Interpret and Report
@@ -652,7 +607,7 @@ Now that you've reviewed your data:
 
 <div class='nobullet'>
 
-+ [ ] $\ $ Write a one or two APA-style sentences describing your sample that you could incorporate into a methods section. 
++ [ ] $\ $ Write one or two APA-style sentences describing your sample that you could incorporate into a methods section. 
 + [ ] $\ $ Create an APA-style table to present the descriptive statistics of the other variables in the dataset. 
 
 </div>

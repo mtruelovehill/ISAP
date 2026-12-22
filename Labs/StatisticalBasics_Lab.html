@@ -311,10 +311,9 @@ likely than the sample mean to capture the population mean.</p>
 </div>
 <div id="section-power-analyses" class="section level2">
 <h2>Power Analyses</h2>
-<p>In this course, we’ll be using <a
-href="https://webpower.psychstat.org/wiki/models/index">WebPower</a> to
-conduct power analyses. We’ll begin to conduct power analyses when we
-run specific statistical tests. Today, focus on improving your
+<p>In this course, we’ll be using the <code>pamlj</code> package in
+jamovi to conduct power analyses. We’ll begin to conduct power analyses
+when we run specific statistical tests. Today, focus on improving your
 understanding of the concept of statistical power. Have a look at the
 following power curves and spend some time trying to interpret them.</p>
 <p><img src="StatisticalBasics_Lab_files/figure-html/unnamed-chunk-5-1.png" alt="" width="768" /></p>
@@ -516,6 +515,9 @@ jamovi.</label></li>
 <li><label><input type="checkbox" /><span class="math inline">\(\
 \)</span> Check each variable’s measurement type and correct if
 necessary</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(\
+\)</span> Reorder the ordinal variables as needed (the level at the top
+should reflect the lowest, or baseline, level)</label></li>
 </ul>
 </div>
 <div class="panel-heading tutorial-quiz-title">Check Your Understanding</div>
@@ -533,11 +535,12 @@ necessary</label></li>
 <span style="font-weight: bold; font-size: 16pt"> Click here for a hint
 </span>
 </summary>
-<p>Check under the <em>File</em> tab in SPSS to open the data. Use the
-<em>Variable View</em> in the main data window to adjust each variable’s
-measurement type. Do the labels used by SPSS match the scales of
-measurement expected (i.e. nominal, ordinal, ratio, interval?) Note that
-<em>Scale</em> is SPSS’s label for both ratio and interval data.</p>
+<p>To import data into jamovi, click the three horizontal lines on the
+left and select ‘Open’. Once the data are imported, use the
+<em>Variable</em> tab in jamovi to find variable-specific information,
+such as ‘Measure type’. Do the labels automatically assigned by jamovi
+match the scales of measurement expected (i.e. nominal, ordinal, ratio,
+interval)?</p>
 </details>
 </div>
 <p></br></p>
@@ -547,54 +550,60 @@ measurement expected (i.e. nominal, ordinal, ratio, interval?) Note that
 <span style="font-weight: bold; font-size: 16pt"> Click here for the
 solution </span>
 </summary>
-<p>Click <em>Open</em> under the <strong>File</strong> tab. Navigate to
-the folder where you’ve stored ‘Week2LabData.sav’ and select the file.
-Once data have been imported, check the measure type in the <em>Variable
-View</em> tab:</p>
-<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/spss_varView.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
-<p>SPSS labels the data as:</p>
+<p>Click the three horizontal lines on the left of the jamovi window and
+select <em>Open</em>. Click ‘Browse’ and navigate to the folder where
+you’ve stored ‘StatisticalBasics_LabData.csv’ and select the file. Once
+data have been imported, use the <em>Variable</em> tab in jamovi to find
+each variable’s measure type. After clicking the variable tab,
+double-click a variable name to open a subtab with the relevant
+information.</p>
+<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/statisticalBasics_varView.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
+<p>jamovi labels the data as:</p>
 <p><strong>Nominal:</strong> data that fall into discrete categories
 that have no information regarding order (e.g., eye colour)
 <strong>Ordinal:</strong> data that fall into discrete categories that
 have some kind of meaningful ordering information (e.g. Likert Scale
-responses) <strong>Scale:</strong> continuous/numerical data; data have
-some kind of numeric relationship and could technically be measured to
-infinite decimal places, if the measurement was capable of doing so.</p>
+responses) <strong>Continuous:</strong> continuous/numerical data; data
+have some kind of numeric relationship and could technically be measured
+to infinite decimal places, if the measurement was capable of doing so.
+<strong>ID:</strong> the variable that contains participant ID
+information</p>
 <p>To adjust the measure type, select the Measure box for a single
 variable and click the arrow that appears.</p>
 <ul>
-<li><p><code>ID</code> is represented as a number, but there really is
-no numeric relationship between the numbers (e.g. someone with an ID =
-40 didn’t complete the study in twice the time of someone with an ID =
-20). Technically, the IDs are ordered based on when they completed the
-study, but because this information isn’t meaningful in the context of
-our analysis, this is considered a ‘Nominal’ variable.</p></li>
-<li><p><code>AgeBracket</code> is ordinal. Because age was measured as
-brackets rather than raw numbers, it cannot be considered continuous.
-However, the brackets do give us a sense of the order; someone in the
-first age bracket is younger than those in the second and third
-brackets.</p></li>
-<li><p><code>SAB</code>, <code>Gender</code>, <code>Ethnicity</code>,
-and <code>Education</code> are all nominal. They can be captured in
-discrete categories and there is no inherent order.</p></li>
+<li><p><code>ID</code> was imported as continuous, but it can be changed
+to ID.</p></li>
+<li><p><code>AgeBracket</code> and <code>Educational</code> are ordinal.
+Because age was measured as brackets rather than raw numbers, it cannot
+be considered continuous. However, the brackets do give us a sense of
+the order; someone in the first age bracket is younger than those in the
+second and third brackets. It is similar with Education - someone who
+has an MSc has more education than someone in Undergrad.</p></li>
+<li><p><code>SAB</code>, <code>Gender</code>, and <code>Ethnicity</code>
+are all nominal. They can be captured in discrete categories and there
+is no inherent order.</p></li>
 <li><p><code>Perfectionism</code>, <code>SelfConstrual</code> and
 <code>ACG</code> are all ‘Scale’ variables. There is a meaningful
 numeric relationship between the values.</p></li>
 </ul>
+<p>To reorder the ordinal variables, select the variable and use the
+arrows next to the ‘Levels’ box to place the lowest level at the top and
+the highest level at the bottom.</p>
+<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/statisticalBasics_varLevels.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
 </details>
 </div>
 <p></br></p>
 </div>
 </div>
-<div id="section-using-spss---adding-labels" class="section level2">
-<h2>Using SPSS - Adding Labels</h2>
+<div id="section-jamovi---adding-labels" class="section level2">
+<h2>jamovi - Adding Labels</h2>
 <p>Often, categorical data may be represented as a number. In today’s
 example, the gender variable consists of 4 values which represent the
 different groups that participated in the study. Instead of recording
 gender as a character label, participants were given a number to reflect
 their gender group. However, it is important to always include a coding
 key, so that anyone who works with the data will know how to interpret
-the numeric labels used and can make appropriate interpretations. SPSS
+the numeric labels used and can make appropriate interpretations. jamovi
 also uses the provided labels in its output, so it can be very helpful
 when interpreting the results.</p>
 <div id="section-your-task" class="section level3">
@@ -612,9 +621,9 @@ when interpreting the results.</p>
 <span style="font-weight: bold; font-size: 16pt">Click here for a hint
 </span>
 </summary>
-<p>This should also be done in <em>Variable View</em>. The column names
-may seem a bit misleading; you won’t use the ‘Label’ column for this
-task, but the ‘Values’ column.</p>
+<p>This should also be done in the <em>Variables</em> tab. You can enter
+information about each level in the ‘Levels’ box for the relevant
+variable.</p>
 </details>
 </div>
 <p></br></p>
@@ -624,31 +633,28 @@ task, but the ‘Values’ column.</p>
 <span style="font-weight: bold; font-size: 16pt">Click here for the
 solution </span>
 </summary>
-<p>To associate a label with each value of a variable, you’ll use the
-<strong>Values</strong> column under the <em>Variable View</em> tab.
-Select the Gender x Values cell and click the dots to bring up the
-<em>Value Labels</em> box.</p>
-<p>Use the <span class="math inline">\(+\)</span> to add a new label. In
-the Value column, type the value <strong>exactly as it is recorded in
-your data.</strong> In the Label column, add the label you would like to
-associate with that specific value. Continue adding labels using <span
-class="math inline">\(+\)</span> until you’ve labeled all values in the
-Gender column.</p>
-<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/spss_valueLabs.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
-<p>Click ‘OK’. If you’ve done this properly, you’ll see that each
-numeric value is now associated with a character label.</p>
+<p>To associate a label with each value of a variable, you’ll continue
+to use the <em>Variables</em> tab. Select the Gender variable and click
+the first value (1) in the ‘Levels’ box. Type ‘Female’. You’ll notice
+that although you’ve renamed the level, the original value is still
+maintained (see the small ‘1’ in the corner of the tab). However, now
+the label ‘Female’ is associated with this level, and any output will
+refer to this level as ‘Female’ instead of ‘1’.</p>
+<p>Continue adding labels until you’ve labeled all values in the Gender
+column.</p>
+<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/StatisticalBasics_valueLabs.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
 </details>
 </div>
 <p></br></p>
 </div>
 </div>
-<div id="section-using-spss---inspecting-distributions"
+<div id="section-jamovi---distributions-descriptives"
 class="section level2">
-<h2>Using SPSS - Inspecting Distributions</h2>
+<h2>jamovi - Distributions &amp; Descriptives</h2>
 <p>Before doing any sort of analysis, it’s important to first check the
-data to make sure everything is as expected. With categorical data, one
-way to do this is to inspect the frequency and spread of observations in
-each group. This allows the following to be checked:</p>
+data to make sure everything looks as expected. One way to do this is to
+inspect the frequency and spread of observations. This allows the
+following to be checked:</p>
 <ul>
 <li>Are observations distributed as expected?</li>
 <li>Are there any missing datapoints?</li>
@@ -657,21 +663,29 @@ number of observations?</li>
 <li>(In continuous variables) Are there extreme or impossible
 values?</li>
 </ul>
+<p>You should also compute descriptive data for continuous variables.
+For normally distributed continuous variables, the mean, standard
+deviation, and maximum/minimum are helpful. For skewed data, the median
+and IQR may be more approriate. For categorical data, the frequency of
+participants in each category is typically sufficient.</p>
 <div id="section-your-tasks-1" class="section level3">
 <h3>Your Tasks</h3>
 <div class="nobullet">
 <ul class="task-list">
 <li><label><input type="checkbox" /><span class="math inline">\(\
-\)</span> Check the distribution of your categorical variables using a
-frequency table and/or a figure</label></li>
+\)</span> Check the distribution of the categorical variables using a
+frequency table and a figure</label></li>
 <li><label><input type="checkbox" /><span class="math inline">\(\
-\)</span> Check the distribution of your continuous variables using
+\)</span> Check the distribution of the continuous variables using
 figures</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(\
+\)</span> Compute the appropriate descriptive statistics for the
+continuous variables.</label></li>
 </ul>
 </div>
 <p>You may use either bar charts or histograms to visualise frequency
 distributions, depending on the type of data that you have:</p>
-<p><img src="StatisticalBasics_Lab_files/figure-html/unnamed-chunk-11-1.png" alt="" width="336" /><img src="StatisticalBasics_Lab_files/figure-html/unnamed-chunk-11-2.png" alt="" width="336" /></p>
+<p><img src="StatisticalBasics_Lab_files/figure-html/unnamed-chunk-12-1.png" alt="" width="336" /><img src="StatisticalBasics_Lab_files/figure-html/unnamed-chunk-12-2.png" alt="" width="336" /></p>
 <div class="panel-heading tutorial-quiz-title">Check Your Results</div>
 <div class="panel panel-default tutorial-question-container">
 <div data-label="freq-1" class="tutorial-question panel-body">
@@ -705,15 +719,56 @@ distributions, depending on the type of data that you have:</p>
 <script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
 </div>
 </div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="freq-5" class="tutorial-question panel-body">
+<div id="freq-5-answer_container" class="shiny-html-output"></div>
+<div id="freq-5-message_container" class="shiny-html-output"></div>
+<div id="freq-5-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="freq-6" class="tutorial-question panel-body">
+<div id="freq-6-answer_container" class="shiny-html-output"></div>
+<div id="freq-6-message_container" class="shiny-html-output"></div>
+<div id="freq-6-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="freq-7" class="tutorial-question panel-body">
+<div id="freq-7-answer_container" class="shiny-html-output"></div>
+<div id="freq-7-message_container" class="shiny-html-output"></div>
+<div id="freq-7-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="freq-8" class="tutorial-question panel-body">
+<div id="freq-8-answer_container" class="shiny-html-output"></div>
+<div id="freq-8-message_container" class="shiny-html-output"></div>
+<div id="freq-8-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
+<div class="panel panel-default tutorial-question-container">
+<div data-label="freq-9" class="tutorial-question panel-body">
+<div id="freq-9-answer_container" class="shiny-html-output"></div>
+<div id="freq-9-message_container" class="shiny-html-output"></div>
+<div id="freq-9-action_button_container" class="shiny-html-output"></div>
+<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
+</div>
+</div>
 <div class="container">
 <details>
 <summary>
 <span style="font-weight: bold; font-size: 16pt"> Click here for a hint
 </span>
 </summary>
-<p>You’ll find what you need under the <em>Analyze</em> tab. You can use
-Bar Charts to visualise the distribution of categorical data. For
-continuous data, you’ll need to use histograms.</p>
+<p>You’ll find what you need under
+<em>Analyses&gt;Exploration&gt;Descriptives</em>. You should use Bar
+Charts to visualise the distribution of categorical data. For continuous
+data, you’ll need to use histograms.</p>
 </details>
 </div>
 <p></br></p>
@@ -725,130 +780,34 @@ solution </span>
 </summary>
 <p><span style="font-weight: bold; font-size: 14pt">Categorical
 Variables </span></p>
-<p>Select <em>Analyze&gt;Descriptives&gt;Frequencies</em>. Select
+<p>Select <em>Analyses&gt;Exploration&gt;Descriptives</em>. Move
 <code>AgeBracket</code>,<code>SAB</code>, <code>Gender</code>,
-<code>Ethnicity</code>, and <code>Education</code> and use the arrow to
-move them into the Variable box. Make sure ‘Display frequency tables’ is
-checked. To also produce a bar chart, select ‘Charts…’ and choose ‘Bar
-charts.’</p>
+<code>Ethnicity</code>, and <code>Education</code> into the ‘Variables’
+box. Make sure ‘Frequency tables’ is ticked. Open the statistics
+drop-down tab and untick everything except ‘N’ and ‘Missing’, which can
+be used to evaluate the number of participants with missing data for
+each variable. To also produce a bar chart, select the ‘Plots’ dropdown
+and choose ‘Bar plot’</p>
 <p></br></p>
-<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/spss_freqTable.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
+<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/StatisticalBasics_freqOptions.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
 <p>The output shows the number of participants in each category, as well
 as the proportions and total values overall. If you added the labels for
 <code>Gender</code> properly, the table will use them rather than the
-original numbered data, allowing for ease of interpretation.</p>
-<p><img src="https://mtruelovehill.github.io/PRM/Labs/images/spss_freqOutput.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
+original numbered data, allowing for ease of interpretation. See a
+sample of the expected frequency table output below:</p>
+<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/StatisticalBasics_freqOutput.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
+<p>To make sure the output for the categorical variables is retained,
+click out of the output before starting on the continuous variables.</p>
 <p></br> <span style="font-weight: bold; font-size: 14pt">Continuous
 Variables </span></p>
-<p>Select <em>Analyze&gt;Descriptives&gt;Frequencies</em>. Select
+<p>Select <em>Analyses&gt;Exploration&gt;Descriptives</em>. Select
 <code>Perfectionism</code>, <code>SelfConstrual</code>, and
-<code>AGQ</code> and move them into the ‘Variable’ box. Uncheck ‘Display
-frequency tables’ unless you want to produce massive, unnecessary
-tables. To produce histograms, select ‘Charts…’ and choose ‘Histograms’.
-You’ll get a histogram for each variable:</p>
-<p><img src="https://mtruelovehill.github.io/PRM/Labs/images/spss_histogram.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
-<p>Note that you can also produce all plots using the <em>Graphs</em>
-button in the toolbar.</p>
-</details>
-</div>
-<p></br></p>
-</div>
-</div>
-<div id="section-using-spss---descriptives" class="section level2">
-<h2>Using SPSS - Descriptives</h2>
-<p>When preparing to perform analysis, one of the most important steps
-is to check the descriptive statistics of your variables. These values
-are useful summary metrics and may provide insight into patterns in your
-data.</p>
-<div id="section-your-tasks-2" class="section level3">
-<h3>Your Tasks</h3>
-<div class="nobullet">
-<ul class="task-list">
-<li><label><input type="checkbox" /><span class="math inline">\(\
-\)</span> Check the appropriate measure of central tendency for ordinal
-and continuous</label></li>
-<li><label><input type="checkbox" /><span class="math inline">\(\
-\)</span> Check the standard deviation of continuous
-variables</label></li>
-<li><label><input type="checkbox" /><span class="math inline">\(\
-\)</span> Check the minimum and maximum values of continuous
-variables</label></li>
-</ul>
-</div>
-<div class="panel-heading tutorial-quiz-title">Check Your Results</div>
-<div class="panel panel-default tutorial-question-container">
-<div data-label="desc1-1" class="tutorial-question panel-body">
-<div id="desc1-1-answer_container" class="shiny-html-output"></div>
-<div id="desc1-1-message_container" class="shiny-html-output"></div>
-<div id="desc1-1-action_button_container" class="shiny-html-output"></div>
-<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
-</div>
-</div>
-<div class="panel panel-default tutorial-question-container">
-<div data-label="desc1-2" class="tutorial-question panel-body">
-<div id="desc1-2-answer_container" class="shiny-html-output"></div>
-<div id="desc1-2-message_container" class="shiny-html-output"></div>
-<div id="desc1-2-action_button_container" class="shiny-html-output"></div>
-<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
-</div>
-</div>
-<div class="panel panel-default tutorial-question-container">
-<div data-label="desc1-3" class="tutorial-question panel-body">
-<div id="desc1-3-answer_container" class="shiny-html-output"></div>
-<div id="desc1-3-message_container" class="shiny-html-output"></div>
-<div id="desc1-3-action_button_container" class="shiny-html-output"></div>
-<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
-</div>
-</div>
-<div class="panel panel-default tutorial-question-container">
-<div data-label="desc1-4" class="tutorial-question panel-body">
-<div id="desc1-4-answer_container" class="shiny-html-output"></div>
-<div id="desc1-4-message_container" class="shiny-html-output"></div>
-<div id="desc1-4-action_button_container" class="shiny-html-output"></div>
-<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
-</div>
-</div>
-<div class="panel panel-default tutorial-question-container">
-<div data-label="desc1-5" class="tutorial-question panel-body">
-<div id="desc1-5-answer_container" class="shiny-html-output"></div>
-<div id="desc1-5-message_container" class="shiny-html-output"></div>
-<div id="desc1-5-action_button_container" class="shiny-html-output"></div>
-<script>if (Tutorial.triggerMathJax) Tutorial.triggerMathJax()</script>
-</div>
-</div>
-<div class="container">
-<details>
-<summary>
-<span style="font-weight: bold; font-size: 16pt">Click here for a hint
-</span>
-</summary>
-<p>Use <em>Analyze&gt;Descriptive Statistics&gt;Frequencies</em> to
-check your descriptives. If you need a refresh on measures of central
-tendency and standard deviation, see <a
-href="https://mtruelovehill.github.io/PRM/Lectures/Week01_ExploringData_Lecture.html">these
-slides</a>.</p>
-</details>
-</div>
-<p></br></p>
-<div class="container">
-<details>
-<summary>
-<span style="font-weight: bold; font-size: 16pt"> Click here for the
-solution </span>
-</summary>
-<p>Select <em>Analyze&gt;Descriptive Statistics&gt;Frequencies</em>,
-then add the variables of interest into the ‘Variable(s)’ box. Click
-‘Statistics’ and select the options that you need.</p>
-<p>Note that ordinal variables should only be described using either
-mode or median. In the case of <code>AgeBracket</code>, mode is most
-appropriate. However, ordinal likert-scale variable can be described
-using their median.</p>
-<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/spss_catDesc.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
-<p>The continuous variables can be described using all 3 measures of
-central tendency, but as long as they are normally distributed, mean is
-almost always the most appropriate and useful. SD, minimum, and maximum
-can also be checked here.</p>
-<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/spss_contDesc.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
+<code>AGQ</code> and move them into the ‘Variables’ box. All the
+relevant descriptive statistics are selected by default:</p>
+<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/StatisticalBasics_descriptives.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
+<p>Next, open the ‘Plots’ drop-down and select ‘Histogram’ (you can also
+select ‘density’ to overlay the density line):</p>
+<p><img src="https://mtruelovehill.github.io/ISAP/Labs/images/StatisticalBasics_histogram.png" alt="" width="75%" style="display: block; margin: auto;" /></p>
 </details>
 </div>
 <p></br></p>
@@ -860,7 +819,7 @@ can also be checked here.</p>
 <div class="nobullet">
 <ul class="task-list">
 <li><label><input type="checkbox" /><span class="math inline">\(\
-\)</span> Write a one or two APA-style sentences describing your sample
+\)</span> Write one or two APA-style sentences describing your sample
 that you could incorporate into a methods section.</label></li>
 <li><label><input type="checkbox" /><span class="math inline">\(\
 \)</span> Create an APA-style table to present the descriptive
@@ -1012,15 +971,15 @@ output$effectSizePlot <- renderPlot({
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "q5-1", question = structure("If the difference between means and the sample size is held constant, what generally happens to the effect size when the SD is increased?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_7067f67", 
+"character")), answers = list(structure(list(id = "lnr_ans_2ee0ff1", 
     option = "The effect size increases", value = "The effect size increases", 
     label = structure("The effect size increases", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c566e33", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_e30be3b", 
     option = "The effect size decreases", value = "The effect size decreases", 
     label = structure("The effect size decreases", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_ea0d566", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_2b1536a", 
     option = "The effect size stays about the same", value = "The effect size stays about the same", 
     label = structure("The effect size stays about the same", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
@@ -1032,21 +991,21 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("Increasing the standard deviation of will decrease the effect size. This is because the variability in the data is increased.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q5-1-answer", 
     question = "q5-1"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 150304038.930009, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 2135375780.00564, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "q5-2", question = structure("If the group SD and the sample size is held constant, what generally happens to the effect size when the difference between means is increased?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_3a82fa3", 
+"character")), answers = list(structure(list(id = "lnr_ans_79f8fdb", 
     option = "The effect size increases", value = "The effect size increases", 
     label = structure("The effect size increases", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c99f3de", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_4ad4fff", 
     option = "The effect size decreases", value = "The effect size decreases", 
     label = structure("The effect size decreases", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_8f9b1d", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_11bff8b", 
     option = "The effect size stays about the same", value = "The effect size stays about the same", 
     label = structure("The effect size stays about the same", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
@@ -1058,22 +1017,22 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("Increasing the difference between means indicates a stronger effect of the independent/grouping variable, so the effect size increases.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q5-2-answer", 
     question = "q5-2"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 287871552.365949, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 1692732266.21176, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "q5-3", question = structure("If the difference between means and the group SD is held constant, what generally happens to the effect size when the sample size is increased?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_79be086", 
+"character")), answers = list(structure(list(id = "lnr_ans_fac7917", 
     option = "The effect size increases", value = "The effect size increases", 
     label = structure("The effect size increases", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_a97bbf8", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_fcc40cf", 
     option = "The effect size decreases", value = "The effect size decreases", 
     label = structure("The effect size decreases", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_ccf69a9", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c2acd5b", 
     option = "The effect size stays about the same", value = "The effect size stays about the same", 
     label = structure("The effect size stays about the same", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
@@ -1085,21 +1044,21 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("Increasing the sample size does not have much of an effect on the effect size.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q5-3-answer", 
     question = "q5-3"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 1631146818.74044, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 1776715658.67265, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "q5-4", question = structure("If the difference between means and the group SD is held constant, what generally happens to the p-value when the sample size is increased?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_523545a", 
+"character")), answers = list(structure(list(id = "lnr_ans_33ba83b", 
     option = "The p-value increases", value = "The p-value increases", 
     label = structure("The p-value increases", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_6880b7f", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_f3b7e43", 
     option = "The p-value decreases", value = "The p-value decreases", 
     label = structure("The p-value decreases", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_69a3528", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_43b78a0", 
     option = "The p-value stays about the same", value = "The p-value stays about the same", 
     label = structure("The p-value stays about the same", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
@@ -1111,18 +1070,18 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("Increasing the sample size can also decrease the p-value, causing results to appear more significant even if the effect is quite small.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q5-4-answer", 
     question = "q5-4"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 1631718282.24017, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 1717465024.70024, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "q6-1", question = structure("In the above example, which of the following is the sample?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_14797e8", 
+"character")), answers = list(structure(list(id = "lnr_ans_bffc1a6", 
     option = "Every child in the world", value = "Every child in the world", 
     label = structure("Every child in the world", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_e5aa145", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_d12521b", 
     option = "The children who provided data", value = "The children who provided data", 
     label = structure("The children who provided data", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
@@ -1134,18 +1093,18 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("The population refers to anyone to whom the results can be generalised. In this case, it would be every child in the world. The sample refers to the children who provided data from which the population parameters will be estimated.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q6-1-answer", 
     question = "q6-1"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 888103510.586445, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 769664870.641597, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "q6-2", question = structure("In the above example, which of the following would be considered the population parameter?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_d03a320", 
+"character")), answers = list(structure(list(id = "lnr_ans_31f646c", 
     option = "The mean social perception score of all children in the world", 
     value = "The mean social perception score of all children in the world", 
     label = structure("The mean social perception score of all children in the world", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_43a6774", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_bd131ef", 
     option = "The mean social perception score for the children who provided data", 
     value = "The mean social perception score for the children who provided data", 
     label = structure("The mean social perception score for the children who provided data", html = TRUE, class = c("html", 
@@ -1158,14 +1117,14 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("The population parameter is the value we are attempting to estimate by using sample data. In this case, it is the mean score of all children in the world. The mean social perception score of the children who provided data would be known as the sample estimate.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q6-2-answer", 
     question = "q6-2"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 28030753.4869472, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 37835236.4823816, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", label = "q7-1", question = structure("What is the value of the population parameter in this example? Please round your answer to 2 decimal places.", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_b0aa232", 
+"character")), answers = list(structure(list(id = "lnr_ans_b98c251", 
     option = "57.97", value = 57.97, label = structure("57.97", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1176,29 +1135,29 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", labe
 "character")), message = structure("The population parameter is the mean score on the assessment, 57.97.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q7-1-answer", 
     question = "q7-1"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 731546544.659347, options = list(
+    allow_retry = FALSE, seed = 784210068.134824, options = list(
         min = NA, max = NA, step = NA, tolerance = 1.5e-08)), class = c("learnr_numeric", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "q8-1", question = structure("Margot conducted a memory test on a sample of students, and found that the mean score was 75 points, with a 95% confidence interval of 65 - 85. Which of the following can she conclude?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_edfca8c", 
+"character")), answers = list(structure(list(id = "lnr_ans_55bc663", 
     option = "If Margot were to conduct this test over and over, 95% of the sample would always achieve a score between 65 and 85 points.", 
     value = "If Margot were to conduct this test over and over, 95% of the sample would always achieve a score between 65 and 85 points.", 
     label = structure("If Margot were to conduct this test over and over, 95% of the sample would always achieve a score between 65 and 85 points.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_77df312", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_355b00b", 
     option = "There is a .95 probability that the population mean is between 65 and 85 points.", 
     value = "There is a .95 probability that the population mean is between 65 and 85 points.", 
     label = structure("There is a .95 probability that the population mean is between 65 and 85 points.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_b041bd5", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c19e146", 
     option = "If she calculated the 95% CI using the same method on a large number of samples, 95% of those CIs would contain the population mean. Therefore, she can be 95% confident that her CI of 65-85 contains the population mean.", 
     value = "If she calculated the 95% CI using the same method on a large number of samples, 95% of those CIs would contain the population mean. Therefore, she can be 95% confident that her CI of 65-85 contains the population mean.", 
     label = structure("If she calculated the 95% CI using the same method on a large number of samples, 95% of those CIs would contain the population mean. Therefore, she can be 95% confident that her CI of 65-85 contains the population mean.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_24d4239", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_1119ec", 
     option = "She can be 95% confident that her results are accurate.", 
     value = "She can be 95% confident that her results are accurate.", 
     label = structure("She can be 95% confident that her results are accurate.", html = TRUE, class = c("html", 
@@ -1211,23 +1170,23 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("The population mean is fixed, so any individual confidence interval that has already been calculated either contains the population mean or does not contain it. However, if you calculate an X% confidence interval on multiple samples, then X% of those intervals will contain the population mean.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q8-1-answer", 
     question = "q8-1"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 27869364.4870223, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 1444654454.82728, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "q9-1", question = structure("What is the traditional threshold for power that is considered acceptable?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_9161d04", 
+"character")), answers = list(structure(list(id = "lnr_ans_dafb408", 
     option = "70%", value = "70%", label = structure("70%", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_906c46a", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_dc9e6fc", 
     option = "80%", value = "80%", label = structure("80%", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_487b0d", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_3ec7adc", 
     option = "90%", value = "90%", label = structure("90%", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_8885e7b", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_70eeb49", 
     option = "100%", value = "100%", label = structure("100%", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1238,23 +1197,23 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("Traditionally, a threshold of 80% is considered an acceptable level of power for a study.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q9-1-answer", 
     question = "q9-1"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 40913189.9809483, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 556432913.740891, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "q9-2", question = structure("Which of the following is not considered when calculating power?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_c896b17", 
+"character")), answers = list(structure(list(id = "lnr_ans_b4e4a97", 
     option = "Sample variance", value = "Sample variance", label = structure("Sample variance", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_583736a", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_1ed8cfc", 
     option = "Sample size", value = "Sample size", label = structure("Sample size", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_a66d936", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_4f85c64", 
     option = "Significance level", value = "Significance level", 
     label = structure("Significance level", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_e8291aa", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_695994c", 
     option = "Effect size", value = "Effect size", label = structure("Effect size", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1265,27 +1224,27 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("Power is affected by the significance level, sample size, and effect size. Each of these four values is a function of the remaining three.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q9-2-answer", 
     question = "q9-2"), loading = NULL, random_answer_order = TRUE, 
-    allow_retry = FALSE, seed = 1490859861.30576, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 705312807.671563, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "q9-3", question = structure("Which of the following would lead to an increase in statistical power? Please select all that apply.", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_27f5793", 
+"character")), answers = list(structure(list(id = "lnr_ans_b6d8bbe", 
     option = "Decreasing alpha", value = "Decreasing alpha", 
     label = structure("Decreasing alpha", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_70d6b69", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_324c41c", 
     option = "Increasing effect size", value = "Increasing effect size", 
     label = structure("Increasing effect size", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_7c84529", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c40efa6", 
     option = "Using a two-tailed test instead of a one-tailed test", 
     value = "Using a two-tailed test instead of a one-tailed test", 
     label = structure("Using a two-tailed test instead of a one-tailed test", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_91e9526", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_568c6d", 
     option = "Increasing the number of participants in the sample", 
     value = "Increasing the number of participants in the sample", 
     label = structure("Increasing the number of participants in the sample", html = TRUE, class = c("html", 
@@ -1298,33 +1257,33 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
 "character")), message = structure("Power has a positive relationship with all of the given values, so that as effect size, sample size, and alpha increase, so too does power. Decreasing any of these lowers power. Going from a one-tailed to a two-tailed test decreases alpha by splitting it between each tail, so this would also lower power.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q9-3-answer", 
     question = "q9-3"), loading = NULL, random_answer_order = TRUE, 
-    allow_retry = FALSE, seed = 809696041.122956, options = list()), class = c("learnr_checkbox", 
+    allow_retry = FALSE, seed = 1622435516.24449, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "q9-4", question = structure("You run a power analysis and find that, for your analysis, you will need 136 participants to have 80% power to detect a moderate effect (r = .3). Which of the following statements are true? Please select all that apply.", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_5ede80f", 
+"character")), answers = list(structure(list(id = "lnr_ans_c13f819", 
     option = "If you recruit fewer than 136 participants, your chances of detecting an existing effect will decrease.", 
     value = "If you recruit fewer than 136 participants, your chances of detecting an existing effect will decrease.", 
     label = structure("If you recruit fewer than 136 participants, your chances of detecting an existing effect will decrease.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c0d2faf", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_77429f7", 
     option = "If you recruit at least 136 participants, you have an 80% chance of getting statistically significant results.", 
     value = "If you recruit at least 136 participants, you have an 80% chance of getting statistically significant results.", 
     label = structure("If you recruit at least 136 participants, you have an 80% chance of getting statistically significant results.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_2391d76", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_565892a", 
     option = "If you recruit 136 participants, you have a 20% chance of making a Type II error.", 
     value = "If you recruit 136 participants, you have a 20% chance of making a Type II error.", 
     label = structure("If you recruit 136 participants, you have a 20% chance of making a Type II error.", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_f7fc335", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_914c739", 
     option = "If the actual effect in the population is weaker than r = .3, 136 participants will still provide sufficient power to detect it.", 
     value = "If the actual effect in the population is weaker than r = .3, 136 participants will still provide sufficient power to detect it.", 
     label = structure("If the actual effect in the population is weaker than r = .3, 136 participants will still provide sufficient power to detect it.", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_44f966a", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_ffc1931", 
     option = "If the actual effect in the population is stronger than r = .3, 136 participants will still provide sufficient power to detect it.", 
     value = "If the actual effect in the population is stronger than r = .3, 136 participants will still provide sufficient power to detect it.", 
     label = structure("If the actual effect in the population is stronger than r = .3, 136 participants will still provide sufficient power to detect it.", html = TRUE, class = c("html", 
@@ -1337,38 +1296,41 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
 "character")), message = structure("You only have an 80% chance of getting statistically significant results IF the effect actually exists. Additionally, reducing the effect size decreases power, so you will need to increase your sample size in order to detect a smaller effect. Increasing the effect size increases power, so you will still be sufficiently powered to detect a larger effect without changing the sample.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "q9-4-answer", 
     question = "q9-4"), loading = NULL, random_answer_order = TRUE, 
-    allow_retry = FALSE, seed = 980160118.543577, options = list()), class = c("learnr_checkbox", 
+    allow_retry = FALSE, seed = 10964294.9948944, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "accessData-1", 
-    question = structure("Which of the following “Measure” values used by SPSS reflects categorical data? Please select all that apply.", html = TRUE, class = c("html", 
-    "character")), answers = list(structure(list(id = "lnr_ans_df8891d", 
+    question = structure("Which of the following “Measure type” values used by jamovi reflects categorical data? Please select all that apply.", html = TRUE, class = c("html", 
+    "character")), answers = list(structure(list(id = "lnr_ans_18100b8", 
         option = "Nominal", value = "Nominal", label = structure("Nominal", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_1d1f4b0", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_3905c83", 
         option = "Ordinal", value = "Ordinal", label = structure("Ordinal", html = TRUE, class = c("html", 
         "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_9334f42", 
-        option = "Scale", value = "Scale", label = structure("Scale", html = TRUE, class = c("html", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_6fa85c7", 
+        option = "Continuous", value = "Continuous", label = structure("Continuous", html = TRUE, class = c("html", 
+        "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
+    "tutorial_quiz_answer")), structure(list(id = "lnr_ans_a0ae9af", 
+        option = "ID", value = "ID", label = structure("ID", html = TRUE, class = c("html", 
         "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
     "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
     "character")), try_again = structure("<span data-i18n=\"button.questiontryagain\">Try Again<\u002fspan>", html = TRUE, class = c("html", 
     "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
     "character")), try_again = structure("Incorrect. Be sure to select every correct answer.", html = TRUE, class = c("html", 
     "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
-    "character")), message = structure("Scale can be used for both types of continuous data (ratio and interval scales of measurement), but categorical variables are split into nominal and ordinal measures. Remember that nominal data reflect purely independent categories, but ordinal data have some sort of implied order (e.g. Likert Scale data, level of education).", html = TRUE, class = c("html", 
+    "character")), message = structure("Continuous can be used for both types of continuous data (ratio and interval scales of measurement), but categorical variables are split into nominal and ordinal measures. Remember that nominal data reflect purely independent categories, but ordinal data have some sort of implied order (e.g. Likert Scale data, level of education). The ID option should be used to indicate the participant ID, if it exists in the dataset.", html = TRUE, class = c("html", 
     "character")), post_message = NULL), ids = list(answer = "accessData-1-answer", 
         question = "accessData-1"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 1833238022.64633, options = list()), class = c("learnr_checkbox", 
+    allow_retry = FALSE, seed = 1480614901.81053, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", label = "freq-1", question = structure("How many datapoints do you have for the gender variable?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_88c6406", 
+"character")), answers = list(structure(list(id = "lnr_ans_edcddfc", 
     option = "251", value = 251, label = structure("251", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1376,10 +1338,10 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", labe
 "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
 "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
-"character")), message = structure("There are 251 participants with gender data. Although there are 373 participants total, 122 of them are missing gender data", html = TRUE, class = c("html", 
+"character")), message = structure("There are 251 participants with gender data. Although there are 373 participants total, 122 of them are missing gender data. You can find this information by making sure both “N” and “Missing” are ticked in the “Statistics” dropdown tab.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "freq-1-answer", 
     question = "freq-1"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 2024999843.55704, options = list(
+    allow_retry = FALSE, seed = 572075407.233607, options = list(
         min = NA, max = NA, step = NA, tolerance = 1.5e-08)), class = c("learnr_numeric", 
 "tutorial_question")), session = session)
 </script>
@@ -1387,7 +1349,7 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", labe
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", label = "freq-2", question = structure("How many participants in the sample have a PhD or other professional qualification?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_8a99696", 
+"character")), answers = list(structure(list(id = "lnr_ans_521c1cc", 
     option = "6", value = 6, label = structure("6", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1398,20 +1360,20 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", labe
 "character")), message = structure("There are 6 participants with a PhD or other professional degree in this sample.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "freq-2-answer", 
     question = "freq-2"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 378408869.82379, options = list(
+    allow_retry = FALSE, seed = 2114616564.5153, options = list(
         min = NA, max = NA, step = NA, tolerance = 1.5e-08)), class = c("learnr_numeric", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "freq-3", question = structure("Which of the following is appropriate for visualising the frequency distribution of continuous variables?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_7607d31", 
+"character")), answers = list(structure(list(id = "lnr_ans_5028a25", 
     option = "Bar Chart", value = "Bar Chart", label = structure("Bar Chart", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_c2bf8e0", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_8036854", 
     option = "Histogram", value = "Histogram", label = structure("Histogram", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_3f6d7a8", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_2603af7", 
     option = "Both bar charts & histograms can be used for this.", 
     value = "Both bar charts & histograms can be used for this.", 
     label = structure("Both bar charts &amp; histograms can be used for this.", html = TRUE, class = c("html", 
@@ -1424,17 +1386,17 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("Histograms should be used to visualise the frequency distribution of a continuous variable. Bar charts should be used to visualise the frequency distribution of a categorical variable.", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "freq-3-answer", 
     question = "freq-3"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 1230561535.92698, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 399263277.314079, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
 
 
 <script type="application/shiny-prerendered" data-context="server">
 learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "freq-4", question = structure("True or False: No participants scored above 175 on the self-construal scale.", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_66f1d33", 
+"character")), answers = list(structure(list(id = "lnr_ans_54f6d0", 
     option = "True", value = "True", label = structure("True", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_2f72269", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_5567b92", 
     option = "False", value = "False", label = structure("False", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1445,19 +1407,19 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), message = structure("The histogram and maximum value indicates that at least one participant achieved a score higher than 175", html = TRUE, class = c("html", 
 "character")), post_message = NULL), ids = list(answer = "freq-4-answer", 
     question = "freq-4"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 58577837.4727226, options = list()), class = c("learnr_radio", 
+    allow_retry = FALSE, seed = 1036344085.01741, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
-learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "desc1-1", question = structure("Which of the following central tendency measures could be used to describe age? Please select all that apply.", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_3d004f5", 
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", label = "freq-5", question = structure("Which of the following central tendency measures could be used to describe Self-Construal? Please select all that apply.", html = TRUE, class = c("html", 
+"character")), answers = list(structure(list(id = "lnr_ans_4391dba", 
     option = "Mean", value = "Mean", label = structure("Mean", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_23982be", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_30616f7", 
     option = "Median", value = "Median", label = structure("Median", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_488962a", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_8164ccb", 
     option = "Mode", value = "Mode", label = structure("Mode", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1465,23 +1427,23 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_checkbox", lab
 "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
 "character")), try_again = structure("Incorrect. Be sure to select every correct answer.", html = TRUE, class = c("html", 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
-"character")), message = structure("All of the above could technically be used to describe the Age variable. However, it is most common to use the\nmean, as it includes information from each observation.", html = TRUE, class = c("html", 
-"character")), post_message = NULL), ids = list(answer = "desc1-1-answer", 
-    question = "desc1-1"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 1520525131.79195, options = list()), class = c("learnr_checkbox", 
+"character")), message = structure("All of the above could technically be used to describe the Self-Construal variable. However, it is most common to use the mean, as it includes information from each observation.", html = TRUE, class = c("html", 
+"character")), post_message = NULL), ids = list(answer = "freq-5-answer", 
+    question = "freq-5"), loading = NULL, random_answer_order = FALSE, 
+    allow_retry = FALSE, seed = 679210146.683718, options = list()), class = c("learnr_checkbox", 
 "tutorial_question")), session = session)
 </script>
 
 
 <script type="application/shiny-prerendered" data-context="server">
-learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "desc1-2", question = structure("Which of the following central tendency measures could be used to describe gender?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_d2afce8", 
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label = "freq-6", question = structure("Which of the following central tendency measures could be used to describe gender?", html = TRUE, class = c("html", 
+"character")), answers = list(structure(list(id = "lnr_ans_1259441", 
     option = "Mean", value = "Mean", label = structure("Mean", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_d94ddfb", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_a6f517c", 
     option = "Median", value = "Median", label = structure("Median", html = TRUE, class = c("html", 
     "character")), correct = FALSE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
-"tutorial_quiz_answer")), structure(list(id = "lnr_ans_809db4", 
+"tutorial_quiz_answer")), structure(list(id = "lnr_ans_e19d0eb", 
     option = "Mode", value = "Mode", label = structure("Mode", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1490,15 +1452,15 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_radio", label 
 "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = structure("As a categorical variable, there is no numeric relationship between values in the gender variable. Therefore,\nthe mode is the only measure of central tendency that is appropriate to describe this variable", html = TRUE, class = c("html", 
-"character")), post_message = NULL), ids = list(answer = "desc1-2-answer", 
-    question = "desc1-2"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 756979101.147504, options = list()), class = c("learnr_radio", 
+"character")), post_message = NULL), ids = list(answer = "freq-6-answer", 
+    question = "freq-6"), loading = NULL, random_answer_order = FALSE, 
+    allow_retry = FALSE, seed = 1492830811.80485, options = list()), class = c("learnr_radio", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
-learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", label = "desc1-3", question = structure("What is the average score on the Aggression Questionnaire? Please round your answer to two decimal places.", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_65d05fd", 
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", label = "freq-7", question = structure("What is the average score on the Aggression Questionnaire? Please round your answer to two decimal places.", html = TRUE, class = c("html", 
+"character")), answers = list(structure(list(id = "lnr_ans_b3ff63e", 
     option = "87.9", value = 87.9, label = structure("87.9", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1506,18 +1468,18 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", labe
 "character"))), messages = list(correct = structure("Correct!", html = TRUE, class = c("html", 
 "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
-"character")), message = structure("The average social perception scale score is 87.90.", html = TRUE, class = c("html", 
-"character")), post_message = NULL), ids = list(answer = "desc1-3-answer", 
-    question = "desc1-3"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 1520071649.29216, options = list(
+"character")), message = structure("The average score on the Agression Questionnaire is 87.90.", html = TRUE, class = c("html", 
+"character")), post_message = NULL), ids = list(answer = "freq-7-answer", 
+    question = "freq-7"), loading = NULL, random_answer_order = FALSE, 
+    allow_retry = FALSE, seed = 1053411901.00947, options = list(
         min = NA, max = NA, step = NA, tolerance = 1.5e-08)), class = c("learnr_numeric", 
 "tutorial_question")), session = session)
 </script>
 
 
 <script type="application/shiny-prerendered" data-context="server">
-learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", label = "desc1-4", question = structure("What is the lowest perfectionism score in this sample?", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_9f538e6", 
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", label = "freq-8", question = structure("What is the lowest perfectionism score in this sample?", html = TRUE, class = c("html", 
+"character")), answers = list(structure(list(id = "lnr_ans_902b1cf", 
     option = "16", value = 16, label = structure("16", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1526,16 +1488,16 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", labe
 "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = structure("The lowest perfectionism score in this sample is 16.", html = TRUE, class = c("html", 
-"character")), post_message = NULL), ids = list(answer = "desc1-4-answer", 
-    question = "desc1-4"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 668136445.188875, options = list(
+"character")), post_message = NULL), ids = list(answer = "freq-8-answer", 
+    question = "freq-8"), loading = NULL, random_answer_order = FALSE, 
+    allow_retry = FALSE, seed = 967566893.049442, options = list(
         min = NA, max = NA, step = NA, tolerance = 1.5e-08)), class = c("learnr_numeric", 
 "tutorial_question")), session = session)
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
-learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", label = "desc1-5", question = structure("What is the standard deviation of the self-construal variable? Please round your answer to two decimal places.", html = TRUE, class = c("html", 
-"character")), answers = list(structure(list(id = "lnr_ans_9222df0", 
+learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", label = "freq-9", question = structure("What is the standard deviation of the self-construal variable? Please round your answer to two decimal places.", html = TRUE, class = c("html", 
+"character")), answers = list(structure(list(id = "lnr_ans_72fc871", 
     option = "12.79", value = 12.79, label = structure("12.79", html = TRUE, class = c("html", 
     "character")), correct = TRUE, message = NULL, type = "literal"), class = c("tutorial_question_answer", 
 "tutorial_quiz_answer"))), button_labels = list(submit = structure("<span data-i18n=\"button.questionsubmit\">Submit Answer<\u002fspan>", html = TRUE, class = c("html", 
@@ -1544,9 +1506,9 @@ learnr:::question_prerendered_chunk(structure(list(type = "learnr_numeric", labe
 "character")), try_again = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), incorrect = structure("Incorrect", html = TRUE, class = c("html", 
 "character")), message = structure("The standard deviation of the age variable is 12.79.", html = TRUE, class = c("html", 
-"character")), post_message = NULL), ids = list(answer = "desc1-5-answer", 
-    question = "desc1-5"), loading = NULL, random_answer_order = FALSE, 
-    allow_retry = FALSE, seed = 470918796.780711, options = list(
+"character")), post_message = NULL), ids = list(answer = "freq-9-answer", 
+    question = "freq-9"), loading = NULL, random_answer_order = FALSE, 
+    allow_retry = FALSE, seed = 144587767.932671, options = list(
         min = NA, max = NA, step = NA, tolerance = 1.5e-08)), class = c("learnr_numeric", 
 "tutorial_question")), session = session)
 </script>

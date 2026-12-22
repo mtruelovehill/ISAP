@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title> Intro to the Linear Model </title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Monica Truelove-Hill" />
+    <script src="libs/header-attrs/header-attrs.js"></script>
+    <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide
+
+.title[
+# <b> Intro to the Linear Model </b>
+]
+.subtitle[
+## Inferential Statistics in Applied Psychology <br><br>
+]
+.author[
+### Monica Truelove-Hill
+]
+.institute[
+### Department of Clinical Psychology<br>The University of Edinburgh
+]
+
+---
+
+
+
+
+
+
+
+
+
+### This Week's Key Topics
+
++ Understand what is meant by model
+
++ Understand key features of linear model
+
++ Understand what is meant by residuals
+
++ Understand key principles of least squares
+
+---
+### Models in Research
+
++ **Model:** a formal representation of the world, or an idea about the way the world is
+
++ When you formulate a research aim or make a hypothesis, you're pre-supposing a model. 
+
++ When you perform statistical testing, you are evaluating that model.
+
+---
+### Models in Research
+
+.pull-left[
++ Suppose I hypothesise that someone's **course performance** can be predicted by the **time they spent revising**, and that the more someone studies, the better they will perform on the course. 
+
++ To test this hypothesis, I gather data from 10 of my students.
+
++ These data can be used to fit a linear model, which may then be used to make inferences about students' course performance.
+
+]
+
+
+
+.pull-right[
+![](LinearModelsI_files/figure-html/unnamed-chunk-2-1.svg)&lt;!-- --&gt;
+]
+
+---
+### Models in Research
+
+.pull-left[
+
++ The model reflects one's predicted course performance, given the number of hours they spend studying per week.
+
+]
+
+
+
+
+.pull-right[
+![](LinearModelsI_files/figure-html/unnamed-chunk-3-1.svg)&lt;!-- --&gt;
+]
+
+---
+count: false
+
+### Models in Research
+
+.pull-left[
+
++ The model reflects one's predicted course performance, given the number of hours they spend studying per week.
+
++ For example, the model predicts that someone who studies 5 hours per week would be expected to have a course mark of 70
+]
+
+.pull-right[
+![](LinearModelsI_files/figure-html/unnamed-chunk-4-1.svg)&lt;!-- --&gt;
+]
+
+---
+### Finding the Right Model
+
+.pull-left[
+
++ *How* is this model identified?
+
+  + The optimal model is one that is as close as possible to all observations. 
+
+  + The difference between what's observed in the data and what's predicted by the model is as small as possible.
+]
+
+
+.pull-right[
+
+![](LinearModelsI_files/figure-html/unnamed-chunk-5-1.svg)&lt;!-- --&gt;
+
+
+]
+
+---
+### Finding the Right Model
+
+.pull-left[
+![](LinearModelsI_files/figure-html/unnamed-chunk-6-1.svg)&lt;!-- --&gt;
+]
+
+.pull-right[
+![](LinearModelsI_files/figure-html/unnamed-chunk-7-1.svg)&lt;!-- --&gt;
+
+]
+
+---
+count: false
+
+### Finding the Right Model
+
+
+.pull-left[
+![](LinearModelsI_files/figure-html/unnamed-chunk-8-1.svg)&lt;!-- --&gt;
+.center[**Total Distance between Model &amp; Data = 572.57**]
+]
+
+.pull-right[
+![](LinearModelsI_files/figure-html/unnamed-chunk-9-1.svg)&lt;!-- --&gt;
+.center[**Total Distance between Model &amp; Data = 170.49**]
+]
+
+---
+### Principle of Least Squares
+
+.pull-left[
++ The formal name for this process is the **Principle of Least Squares**
+
++ **Residual:** The distance between the model prediction and the observed value 
+
++ The best fitting model is the one in which the sum of the squared residuals ( `\(\epsilon_i\)`) are minimised across the entire dataset
+
+**Test your critical thinking:** Why would we not just use a model that perfectly fits all points?
+  
+]
+
+
+.pull-right[
+
+![](LinearModelsI_files/figure-html/unnamed-chunk-10-1.svg)&lt;!-- --&gt;
+
+
+]
+
+---
+### Principle of Least Squares
+
+.pull-left[
+.center[**Perfectly Fit Model**]
+![](LinearModelsI_files/figure-html/unnamed-chunk-11-1.svg)&lt;!-- --&gt;
+]
+
+--
+
+.pull-right[
+
+.center[**Applied to New Data**]
+![](LinearModelsI_files/figure-html/unnamed-chunk-12-1.svg)&lt;!-- --&gt;
+.center[
+&lt;span style = "color:#BB5A73"&gt; &lt;b&gt; Overfit! &lt;/span&gt;&lt;/b&gt;
+]
+]
+
+---
+count:false
+
+### Principle of Least Squares
+
+.pull-left[
+.center[**Linear Model**]
+![](LinearModelsI_files/figure-html/unnamed-chunk-13-1.svg)&lt;!-- --&gt;
+]
+
+--
+
+.pull-right[
+
+.center[**Applied to New Data**]
+![](LinearModelsI_files/figure-html/unnamed-chunk-14-1.svg)&lt;!-- --&gt;
+]
+
+---
+count: false
+
+class: center, inverse, middle
+
+## Questions?
+---
+
+### Logic behind Linear Models
+
+.pull-left[
++ When no further information is available, the best reflection of the outcome variable as a whole is its mean. 
+]
+
+.pull-right[
+![](LinearModelsI_files/figure-html/unnamed-chunk-15-1.svg)&lt;!-- --&gt;
+]
+
+---
+count: false
+
+### Logic behind Linear Models
+
+.pull-left[
++ When no further information is available, the best reflection of the outcome variable as a whole is its mean. 
+
++ The mean represents some individuals well, but not others.
+
++ Researchers often want to know whether another variable (or set of variables) will help them more accurately capture variation in the outcome.
+
+]
+
+.pull-right[
+![](LinearModelsI_files/figure-html/unnamed-chunk-16-1.svg)&lt;!-- --&gt;
+]
+---
+### Logic behind Linear Models
+
+.pull-left[
+.center[**Baseline Mean Model**]
+![](LinearModelsI_files/figure-html/unnamed-chunk-17-1.svg)&lt;!-- --&gt;
+]
+
+.pull-right[
+.center[**Model with Study Hours as Predictor**]
+![](LinearModelsI_files/figure-html/unnamed-chunk-18-1.svg)&lt;!-- --&gt;
+]
+
+---
+### Logic behind Linear Models
+
+.pull-left[
++ The overall model significance test assesses whether whether the predictor (or predictors) model variance in the outcome significantly better than the mean.
+
+
++ To do this, three pieces of information are evaluated:
+  + How well the mean model captures variance in the outcome
+  + How well the proposed model captures variance in the outcome
+  + The difference between the mean model and the predictor model
+]
+
+---
+### Logic behind Linear Models
+
+.pull-left[
++ The overall model significance test assesses whether whether the predictor (or predictors) model variance in the outcome significantly better than the mean.
+
++ To do this, three pieces of information are evaluated:
+  + **How well the mean model captures variance in the outcome**
+  + &lt;span style = "color:#E5E4E2"&gt;How well the proposed model captures variance in the outcome&lt;/span&gt;
+  + &lt;span style = "color:#E5E4E2"&gt;The difference between the mean model and the predictor model&lt;/span&gt;
+]
+
+.pull-right[
+
+![](LinearModelsI_files/figure-html/unnamed-chunk-19-1.svg)&lt;!-- --&gt;
+
+`$$SS_{total} = \Sigma(y_i - \bar{y})^2$$`
+
+]
+
+---
+### Logic behind Linear Models
+
+.pull-left[
++ The overall model significance test assesses whether whether the predictor (or predictors) model variance in the outcome significantly better than the mean.
+
++ To do this, three pieces of information are evaluated:
+  + &lt;span style = "color:#E5E4E2"&gt;How well the mean model captures variance in the outcome&lt;/span&gt;
+  + **How well the proposed model captures variance in the outcome**
+  + &lt;span style = "color:#E5E4E2"&gt;The difference between the mean model and the predictor model&lt;/span&gt;
+]
+
+.pull-right[
+
+![](LinearModelsI_files/figure-html/unnamed-chunk-20-1.svg)&lt;!-- --&gt;
+
+`$$SS_{residual} = \Sigma(y_i - \hat{y})^2$$`
+
+]
+
+---
+### Logic behind Linear Models
+
+.pull-left[
++ The overall model significance test assesses whether whether the predictor (or predictors) model variance in the outcome significantly better than the mean.
+
++ To do this, three pieces of information are evaluated:
+  + &lt;span style = "color:#E5E4E2"&gt;How well the mean model captures variance in the outcome&lt;/span&gt;
+  + &lt;span style = "color:#E5E4E2"&gt;How well the proposed model captures variance in the outcome&lt;/span&gt;
+  + **The difference between the mean model and the predictor model**
+]
+
+.pull-right[
+
+![](LinearModelsI_files/figure-html/unnamed-chunk-21-1.svg)&lt;!-- --&gt;
+
+`$$SS_{model} = \Sigma(\hat{y}-\bar{y})^2$$`
+
+]
+
+---
+### Overall Model Test of Significance
+
+
+.pull-left[
++ Tests whether the proposed model explains more variance in the outcome variable than the mean model
+
+  + `\(H_0\)`:The model with no predictors (the mean model) fits the data as well as the proposed model
+  
+  + `\(H_1\)`: The proposed model fits the data better than the mean model
+  
++ Produces `\(F\)`-statistic, degrees of freedom, a corresponding `\(p\)`-value, and `\(R^2\)` 
+]
+
+.pull-right[
+![](images/regressionIntModel.png)&lt;!-- --&gt;
+
+]
+
+---
+### Overall Model Test of Significance
+
+.pull-left[
++ ** `\(F\)`** represents the ratio of variance in the outcome explained by the model to the variance unexplained by the model (either through unmeasured factors or random noise)
+
++ `\(F = \frac{variance\ explained\ by\ model}{variance\ not\ explained\ by\ model}\)`
+
++ Values of `\(F\)` further from 1 are more likely to be significant
+  + A value of 1 indicates that the variance explained by the model's predictors is no more than the variance that is not explained (and potentially due to random noise)
+
+]
+
+
+.pull-right[
+![](images/regressionIntModelF.png)&lt;!-- --&gt;
+]
+
+---
+### Overall Model Test of Significance
+
+.pull-left[
++ **degrees of freedom (df):** The number of values/observations within the data that are free to vary and still allow you to get the same parameter estimate
+]
+
+.pull-right[
+![](images/regressionIntModelDF.png)&lt;!-- --&gt;
+
+]
+
+--
+.center[
+![](images/confused-confused-look.gif)&lt;!-- --&gt;
+]
+
+
+
+---
+count:false
+
+### What are degrees of freedom?
+
++ The number of values/observations within the data that are free to vary and still allow you to get the same parameter estimate
+
+**Non-stats Example**
++ Imagine you're out to dinner with 5 friends and the bill is £150.
+
++ 4 of the 5 guests can pay whatever they want, but 1 of the 5 must make up the difference.
+
++ In this case, there are 4 degrees of freedom. 4 friend's bills are free to vary, but the 5th is restricted based upon what the others decide to pay.
+
+---
+
+### What are degrees of freedom?
+
++ The number of values/observations within the data that are free to vary and still allow you to get the same parameter estimate
+
+**Stats-y Example**
++ Imagine you're estimating a population mean from 5 observations. The mean you have estimated is 3.
+
++ 4 of the 5 observations can be any possible value at all. However, one of the values is restricted to whatever it takes to produce an average of 3. 
+
++ In this example, there are 4 degrees of freedom. Of the 5 observations, 4 are technically free to vary, but the 5th is constrained by the estimate.
+
+---
+### Why do we need degrees of freedom?
+
++ When conducting these tests, we're making inferences about population parameters using sample data. 
+
++ There is inherent uncertainty in this
+
++ Degrees of freedom provide a means to account for the level of uncertainty
+
++ Fewer degrees of freedom -&gt; more uncertainty
+
+--
+
++ In most statistical tests, degrees of freedom are calculated as some form of the following:
+
+
+.center[
+`\(df\)` = total observations - number of parameters being estimated
+]
+
+---
+### Overall Model Test of Significance
+
+.pull-left[
++ **degrees of freedom (df):** The number of values/observations within the data that are free to vary and still allow you to get the same parameter estimate
+
++ For an overall model test, the 2 types of degrees of freedom are calculated as:
+
+  + `\(df_{model}\)` = number of coefficients in the model - 1
+
+  + `\(df_{residual}\)` = number of observations - number of coefficients in the model
+  
+
+&lt;span style = "font-size:10pt"&gt; We'll be learning about what is meant by coefficients next week, so don't worry if this term doesn't make sense now &lt;/span&gt;
+]
+
+.pull-right[
+![](images/regressionIntModelDF.png)&lt;!-- --&gt;
+
+]
+
+--
+
+&gt; **Check your understanding:** how many coefficients are in this model? How many participants/observations?
+
+---
+### Overall Model Test of Significance
+
+.pull-left[
+
++ ** `\(R^2\)`** is a value between 0 &amp; 1 that reflects the proportion of variance in the outcome variable accounted for by the predictor(s)
+
+  + AKA the coefficient of determination
+
+  + In this example, the proportion of variance in course performance that is accounted for by time spent studying
+  
+  `$$R^2 = \frac{SS_{Model}}{SS_{Total}}$$`
+]
+
+.pull-right[
+![](images/regressionIntModelR2.png)&lt;!-- --&gt;
+
+]
+
+---
+### Overall Model Test of Significance
+
+.pull-left[
++ `\(R^2\)` is considered an effect size for overall model effect and should always be interpreted alongside the overall model test results.
+
++ Cohen (1998) proposes the following thresholds for `\(R^2\)`:
+  + Small Effect: .02
+  + Medium Effect: .13
+  + Large Effect: .26
+]
+
+.pull-right[
+![](images/regressionIntModelR2.png)&lt;!-- --&gt;
+
+]
+
+---
+### Overall Model Test of Significance
+
+.pull-left[
++ `\(R^2\)` will inherently increase as additional predictors are added to the model, even if those predictors aren't particularly good.
+
++ `\(R^2_{adjusted}\)` accounts for this bias by applying an adjustment based on the number of predictors and overall sample size
+
++ If an additional predictor does not improve the model's fit, `\(R^2_{adjusted}\)` may decrease, providing a more accurate picture of model fit.
+
++ `\(R^2_{adjusted}\)` should be used instead of `\(R^2\)` when reporting results of models with multiple predictors.
+]
+
+.pull-right[
+![](images/regressionIntModelR2adj.png)&lt;!-- --&gt;
+]
+
+---
+count: false
+
+### Overall Model Test of Significance
+
+.pull-left[
++ `\(R^2\)` will inherently increase as additional predictors are added to the model, even if those predictors aren't particularly good.
+
++ `\(R^2_{adjusted}\)` accounts for this bias by applying an adjustment based on the number of predictors and overall sample size
+
++ If an additional predictor does not improve the model's fit, `\(R^2_{adjusted}\)` may decrease, providing a more accurate picture of model fit.
+
++ `\(R^2_{adjusted}\)` should be used instead of `\(R^2\)` when reporting results of models with multiple predictors.
+]
+
+.pull-right[
+![](images/regressionIntModelR2adj.png)&lt;!-- --&gt;
+
+
+
++ If `\(R^2_{adjusted}\)` = .53: 
+
+  + 53% of the variance in course performance can be explained by the amount of time one spends studying.
+  
+  + 47% of the variance in course performance is explained by factors unaccounted for in the model or random noise
+
+]
+
+---
+class: center, inverse, middle
+
+## Questions?
+
+---
+### Performing Linear Regression
+
++ **Today's Example**
+  + Data simulated based on [Contreras et al. (2026)](https://link.springer.com/article/10.1007/s10826-025-03220-x)
+    + &lt;b&gt;Objective:&lt;/b&gt; To determine whether aggressive behaviours predict dating violence in adolescents
+    + &lt;b&gt;Predictors:&lt;/b&gt; Proactive Aggressive Behaviours; Reactive Aggressive Behaviours
+    + &lt;b&gt;Outcome:&lt;/b&gt; Dating Violence
+
+
++ Open [these data](https://mtruelovehill.github.io/ISAP/Data/dvDat.csv) in jamovi. 
+
+---
+### Performing Linear Regression
+
+**Step 1: State Your Hypotheses**
+
+.pull-left[
++ Regression is flexible and can be used to test many types of hypotheses, using many types of data
+
+  + Can test for associations, predictions, group differences
+  
+  + Works with both categorical and continuous predictors
+
++ Hypotheses can reflect the overall model or individual predictors
+]
+
+--
+
+.pull-right[
+.center[**From the article:**]
+![](images/regHypothesis.png)&lt;!-- --&gt;
+]
+---
+### Performing Linear Regression
+
+**Step 1: State Your Hypotheses**
+
++ &lt;span style = "color:#BB5A73"&gt;&lt;b&gt;Null hypotheses &lt;/b&gt;&lt;/span&gt;
+  + Aggressive behaviours do not predict dating violence.
+  + `\(H_0: \beta_{proactive} = \beta_{reactive} = 0\)`
+
++ &lt;span style = "color:#BB5A73"&gt;&lt;b&gt;Alternative Hypotheses&lt;/b&gt;&lt;/span&gt;
+  + Aggressive behaviours predict dating violence.
+  + At least one of the following is true:
+      + `\(\beta_{proactive} \neq\)` 0
+      + `\(\beta_{reactive} \neq\)` 0
+
+---
+### Performing Linear Regression
+
+**Step 2: Conduct a Power Analysis**
+
++ Using `Pamlj` in jamovi, conduct an &lt;span style = "color:#BB5A73"&gt;&lt;b&gt;a priori power analysis&lt;/b&gt;&lt;/span&gt; with the following criteria:
+  + `\(\alpha\)` = .05
+  + power = .80
+  + `\(R^2\)` = .13
+
+
+---
+### Performing Linear Regression
+
+**Step 3: Check Data**
+
++ Compute descriptive statistics
+
++ Look at relevant plots
+
++ Check correlations between model variables
+
+
+---
+### Performing Linear Regression
+
+**Step 4: Check Assumptions**
+
++ This will be addressed in a future class
+
+
+---
+### Performing Linear Regression
+
+**Step 5: Fit the Model**
+
+.pull-left[
+![](images/regressionModSetup.png)&lt;!-- --&gt;
+]
+
+
+---
+### Performing Linear Regression
+
+**Step 6: Interpret Results**
+
+![](images/modelFitResults.png)&lt;!-- --&gt;
+
+--
+
+.center[**Adapted from article:**]
+![](images/articleResults.png)&lt;!-- --&gt;
+
+
+
+
+---
+### Performing Linear Regression
+
+**Step 7: Report**
+
+ **From the Article:**
+ 
+'Finally, the model of dating violence is also significant (*F*(2, 864) = 77.38, *p* &lt; 0.001)...explain[ing] the 15.2% of the variance.'
+
+--
+
++ `\(R^2\)` (or `\(R^2_{adj}\)` when there are multiple predictors)
++ F-statistic
++ degrees of freedom (both model and residual)
++ `\(p\)`-value associated overall model fit test
+  + Exact value of `\(p\)` if  `\(\geq\)`  .001
+  + `\(p\)` &lt; .001 when this is the case
+
+--
+
+**APA style:**
+
+*F*(`\(df_{model}\)`, `\(df_{residual}\)`) = #.##, *p* = .###. 
+
+Note the use of italics and decimal places.
+
+---
+class: center, inverse, middle
+
+## Questions?
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+  "ratio": "16:9",
+  "highlightStyle": "github",
+  "highlightLines": true,
+  "countIncrementalSlides": false
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
