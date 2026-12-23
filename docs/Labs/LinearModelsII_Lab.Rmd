@@ -1,0 +1,266 @@
+---
+title: "Week 3: Linear Models II"
+output:
+  learnr::tutorial:
+    progressive: true
+    allow_skip: true
+    css: https://mtruelovehill.github.io/ISAP/Labs/css/style.css
+runtime: shiny_prerendered
+---
+
+```{r setup, include=FALSE}
+library(learnr)
+
+pacman::p_load('tidyverse', 'kableExtra', 'shiny')
+
+
+baseColor <- '#CD826E'
+accent1 <- '#BB5A73'
+accent2 <- '#DFAA73'
+accent3 <- '#F0D264'
+```
+
+
+```{r, context = 'server'}
+output$regPlot <- renderPlot({
+  ggplot() + 
+  scale_y_continuous(limits = c(-20, 20)) +
+  scale_x_continuous(limits = c(0, 5)) + 
+  labs(x = 'X', y = 'Y') +
+  geom_abline(slope = input$slope1, intercept = input$int1, color = baseColor, linewidth = 1) +
+  geom_abline(slope = input$slope2, intercept = input$int2, color = accent1, linewidth = 1) +
+  geom_abline(slope = input$slope3, intercept = input$int3, color = accent3, linewidth = 1) +
+  geom_vline(xintercept = 0, lty = 2) +
+  theme(axis.text.y = element_blank(),
+        axis.ticks = element_blank(),
+        axis.title = element_text(size = 14, face = 'bold'),
+        axis.text.x = element_text(size = 12)) +
+    annotate(geom = 'Text', label = 'Line 1', color = baseColor, x = .5, y = 15, size = 6) +
+    annotate(geom = 'Text', label = 'Line 2', color = accent1, x = .5, y = 12, size = 6) +
+    annotate(geom = 'Text', label = 'Line 3', color = accent3, x = .5, y = 9, size = 6)
+    })
+```
+
+
+```{r, echo = F}
+tags$style(HTML(".js-irs-0 .irs-single, .js-irs-0 .irs-to, .js-irs-0 .irs-bar {background: #BB5A73}"))
+tags$style(HTML(".js-irs-1 .irs-single, .js-irs-1 .irs-to, .js-irs-1 .irs-bar {background: #BB5A73}"))
+tags$style(HTML(".js-irs-2 .irs-single, .js-irs-2 .irs-to, .js-irs-2 .irs-bar {background: #BB5A73}"))
+tags$style(HTML(".js-irs-3 .irs-single, .js-irs-3 .irs-to, .js-irs-3 .irs-bar {background: #BB5A73}"))
+tags$style(HTML(".js-irs-4 .irs-single, .js-irs-4 .irs-to, .js-irs-4 .irs-bar {background: #BB5A73}"))
+tags$style(HTML(".js-irs-5 .irs-single, .js-irs-5 .irs-to, .js-irs-5 .irs-bar {background: #BB5A73}"))
+```
+
+
+## Intro to Today's Lab
+
+During today's lab, you'll apply the concepts discussed during this week's lecture. Each lab consists of a range of tasks, with corresponding questions you can answer. Please note that the questions are not required and not marked, although they do provide a helpful source of formative feedback that will help you gauge your understanding. 
+
+### Learning Objectives
+At the end of this lab, you will be able to:
+
+1. Use jamovi to run multiple linear regression
+2. Properly interpret and report predictor-specific results
+
+
+## Experiment Overview
+
+<br>
+As in the previous week, you'll be working with data adapted from [this study](https://www.tandfonline.com/doi/pdf/10.1080/19496591.2016.1157488?casa_token=KqqNSiTRoRsAAAAA:QhO9mJDVherxFrqUfdQhgLIeqbccw9HNTyB0Z3Ef3lQOKjmw6UPAETyUw6HBoC_XhIhf9rnytNmk) in which the researchers investigated the factors associated with well-being in University students. 
+
+In this experiment, you recruited a sample of university students and administered several scales to capture your variables of interest. Specifically, you measured participants' well-being, their level of social support, their weekly physical activity, and their sleep per week. On each variable, higher scores correspond to higher levels.
+
+You can download the dataset from this experiment [here](https://mtruelovehill.github.io/PRM/Labs/Week8LabData.sav). It contains the following variables:
+
+```{r, echo = F}
+dat <- read.csv('https://mtruelovehill.github.io/ISAP/Labs/LinearModelILabData.csv')
+
+datInfo <- data.frame(VariableName = colnames(dat),
+                      Description=c('Age in years',
+                                    'Levels: Female; Male; Nonbinary; Other; Prefer not to Disclose',
+                                    'Amount of physical activity per week in hours',
+                                    'Amount of sleep per week in hours',
+                                    'Scores on a social support scale; values may range between 0-45',
+                                    'Scores on a well-being scale; values may range between 0-40'))
+
+datInfo %>%
+  kbl(col.names=c('Variable Name', 'Description')) %>%
+  kable_styling(full_width = F) %>%
+  row_spec(0, bold = T, color=baseColor, font_size = 18, align='l') %>%
+  column_spec(1, bold = T, width = '4.5cm')
+```
+
+You'll be investigating whether physical activity, sleep, and social support predict students' wellbeing. 
+
+### Your Tasks
+
+<div class="nobullet">
++ [ ] $\ $ Specify the predictor and outcome variables.
++ [ ] $\ $ State your hypotheses for this experiment, both using words and statistically.
+</div>
+
+
+<div class="container">
+<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for a hint </span></summary>
+
+With regression, it's common to refer to variables as predictors and outcomes rather than independent and dependent variables. However, the predictor variables equate to the independent variables, and the outcome equates to the dependent variable.
+
+</details>
+</div>
+</br>
+
+
+<div class="container">
+<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for the solution </span></summary>
+
+<br>
+
+<b>Predictors:</b> Physical Activity; Sleep; Social Support 
+
+<b>Outcome:</b> Well-being
+
+<br>
+
+<b>Hypotheses:</b>
+
+<i> General: </i>
+
+
+Here is an example of a hypothesis that references a specific predictor:
+
+$H_0:$ Sleep does not predict well-being in university students when controlling for the effects of physical activity and social support.
+
+$H_1:$ Sleep predicts well-being in university students when controlling for the effects of physical activity and social support. Specifically, someone who gets more sleep will have higher well-being.
+
+<i> Statistical: </i>
+
+$H_0: \beta_{Sleep_i} = 0$
+
+$H_1: \beta_{Sleep_i} \neq 0$
+
+You may make these hypotheses for each of the model variables.
+
+</details>
+</div>
+</br>
+
+
+
+## Primary Analysis
+
+As with last week's lab, you'll use results from multiple linear regression to provide statistical support for your hypotheses. If you've completed last week's lab, you will already know that the overall model is significant. In this analysis, you'll be checking the effects of each predictor individually. 
+
+
+### Your Tasks
+
+<div class="nobullet">
+
++ [ ] $\ $ Open 'LinearModelILabData.csv'
+
++ [ ] $\ $ Run multiple regression to test your hypotheses and interpret the individual predictor results against $\alpha$ = .05.
+
++ [ ] $\ $ Check and interpret the confidence intervals associated with each predictor
+
+</div>
+
+
+```{r cyrAnalysis, echo = FALSE}
+quiz(caption = 'Check Your Results',
+     question("Which of the following are significant predictors of well-being? Please select all that apply.",
+              answer('Sleep', correct=T),
+              answer('Physical Activity'),
+              answer('Social Support', correct = T),
+              message = 'Both sleep and social support are significant predictors of well-being. The p-value associated with Physical Activity was .239, which is larger than our alpha threshold of .05, so this variable is not considered significant.',
+              random_answer_order = T),
+     question("Which of the following interpretations are correct? Please select all that apply.",
+              answer('For every additional hour of sleep a participant gets per week, their well-being score will increase by 0.37, when social support and physical activity are held constant', correct=T),
+              answer("As one's social support score increases by 1 SD, their well-being score will increase by 0.90 SD, when sleep and physical activity are held constant.", correct = T),
+              answer('Physical Activity has a positive relationship with well-being'),
+              message = 'Both sleep and social support are significant predictors of well-being, but as phsyical activity is not, we cannot claim that it has a relationship with well-being at all. The other two options with sleep and social support show the proper way to report unstandardized and standardized coefficients, respectively',
+              random_answer_order = T))
+```
+
+<div class="container">
+<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for a hint </span></summary>
+
+To perform a linear regression, navigate to *Analyses > Linear Models > General Linear Model*.
+
+</details>
+</div>
+</br>
+
+
+<div class="container">
+<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for the solution </span></summary>
+
+To run the regression analysis, navigate to *Analyses > Regression > Linear Regression*. Add the outcome variable, `Wellbeing`, to the 'Dependent Variable' box and the predictors, `SocialSupport`, `Sleep`, and `PhysicalActivity` to the 'Covariates' box.
+
+Next, open the 'Covariates Scaling' dropdown tab and change all variables from 'Centered' to 'Original'. This change will be discussed in more depth in a later lecture.
+
+```{r, echo = F, fig.align= 'center', out.width = '75%'}
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/linearModelsII_modOptions.png')
+```
+
+Check the 'Parameter Estimates (Coefficients)' box, which has information about individual predictors:
+
+```{r, echo = F, fig.align= 'center', out.width = '75%'}
+knitr::include_graphics('https://mtruelovehill.github.io/ISAP/Labs/images/linearModelsII_coefs.png')
+```
+
+By looking at the $p$-values in the 'Sig.' column, we can see the values associated with `Sleep` and `SocialSupport` are lower than the $\alpha$ threshold of .05, indicating that these two variables significantly predict well-being. The $p$-value associated with `PhysicalActivity` is greater than .05, so it is not significant. The $\beta$ estimates give us a better sense of the relationship between the individual predictors and the outcome. 
+
+For example, the unstandardized $\beta$ coefficient associated with `Sleep` is 0.37. The unstandardized $\beta$ coefficient tells us how much the outcome variable changes with every 1-unit change in the predictor. Sleep was measured in hours per week. This means that for every additional hour of sleep someone gets per week, we would expect their well-being scores to increase by 0.37 points. 
+
+The standardized $\beta$ coefficient can be interpreted in a similar way, but in standard deviation units rather than raw values. In this example, for every standard deviation increase in sleep, well-being increased by 0.58 standard deviations. 
+
+Note that even though there is a $\beta$ coefficient associated with `PhysicalActivity`, we would not interpret it in this way, as `PhysicalActivity` was not a significant predictor of `Wellbeing`. This means that we can't say with any certainty that this $\beta$ value is meaningfully different than 0. 
+
+Check the confidence intervals associated with each predictor. These are the confidence intervals for the unstandardized $\beta$ estimate. Notice that the confidence intervals associated with `Sleep` and `Social Support` do not contain 0. This gives additional confidence that the true beta estimate in the population is not 0.
+
+The confidence interval for `PhysicalActivity`, however, does contain 0. Because we can be 95% confident that our interval captured the true unstandardized $\beta$ as it exists in the population, it's possible that the true value is 0. This indicates that there is not enough evidence to reject the null hypothesis that there is no association between physical activity and wellbeing.
+
+</details>
+</div>
+</br>
+
+
+## Interpret & Report 
+
+Now that you've completed the analyses, write a mini results section describing your findings. In this section, please report the results of your regression analysis and a provide an interpretation in APA style. 
+
+<div class="container">
+<details><summary><span style = "font-weight: bold; font-size: 16pt"> Click here for a hint </span></summary>
+
+There are many ways you could write this up, but you should at least include the following information:
+
++ alpha level
++ descriptive data for each variable ($M$ & $SD$)
++ the type of test used
++ $R^2$ and its interpretation
++ the overall model test results ($F$, $df$, $p$)
++ individual predictor results 
+  + Either $\beta$ or $\beta_{std}$
+  + Appropriate interpretation
+  + Either the standard error or confidence intervals
+  + $p$ values
+
+</details>
+</div>
+</br>
+
+
+## Bonus: Interpret a Results Section
+
+To answer these questions, refer to [Moses et al., 2016](https://www.tandfonline.com/doi/pdf/10.1080/19496591.2016.1157488?casa_token=KqqNSiTRoRsAAAAA:QhO9mJDVherxFrqUfdQhgLIeqbccw9HNTyB0Z3Ef3lQOKjmw6UPAETyUw6HBoC_XhIhf9rnytNmk).
+
+```{r resSect, echo = FALSE}
+quiz(caption = 'Check Your Understanding',
+     question('Which of the following interpretations is correct? Please select all that apply.',
+              answer('For every one-unit increase in sleep, wellbeing scores increased by 0.11', correct = T),
+              answer('In Model/Step 3, age significantly predicted wellbeing'),
+              answer('There was a positive association between physical activity and wellbeing'),
+              answer('For every 1 standard deviation increase in social support scores, wellbeing scores increased by .26 standard deviations.', correct = T),
+              answer('As acceptance scores increased by 1, wellbeing scores decreased by .21'),
+              random_answer_order = T,
+              message = "You can find this information in Table 2. The beta-coefficient associated with sleep is 0.11, so for every one-unit increase in sleep, wellbeing scores increased by 0.11', 'The 95% confidence interval for age in Model/Step 3 includes the null value of 0, which suggests that age does not significantly predict wellbeing in this model. Although the beta coefficient for physical activity is positive, because this result is not significant we cannot claim there is an association between physical activity and wellbeing in this sample. The standardized beta coefficient for social support was .26, which aligns with the interpretation of social support above. Because the beta coefficient associated with acceptance is positive, the above interpretation of acceptance is not quite right; instead, wellbeing scores increased by .21."))
+```

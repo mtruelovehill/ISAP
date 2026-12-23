@@ -93,10 +93,10 @@ You'll be working with data adapted from [this study](https://www.tandfonline.co
 
 In this experiment, you recruited a sample of university students and administered several scales to capture your variables of interest. Specifically, you measured participants' well-being, their level of social support, their weekly physical activity, and their sleep per week. On each variable, higher scores correspond to higher levels.
 
-You can download the dataset from this experiment [here](https://mtruelovehill.github.io/PRM/Labs/Week8LabData.sav). It contains the following variables:
+You can download the dataset from this experiment [here](https://mtruelovehill.github.io/ISAP/Labs/LinearModelILabData.csv). It contains the following variables:
 
 ```{r, echo = F}
-dat <- read.csv('https://mtruelovehill.github.io/PRM/Labs/Week8LabData.csv')
+dat <- read.csv('https://mtruelovehill.github.io/ISAP/Labs/LinearModelILabData.csv')
 
 datInfo <- data.frame(VariableName = colnames(dat),
                       Description=c('Age in years',
@@ -173,9 +173,12 @@ $H_1:$ Sleep, physical activity, and social support collectively predict well-be
 $H_0: \beta_{sleep_i} = \beta_{physicalActivity_i} = \beta_{socialSupport_i} = 0$
 
 $H_1:$ At least one of the following is true:
-$\beta_{sleep_i} \neq 0$
-$\beta_{physicalActivity_i} \neq 0$
-$\beta_{socialSupport_i} \neq 0$
+
+  + $\beta_{sleep_i} \neq 0$
+
+  + $\beta_{physicalActivity_i} \neq 0$
+  
+  + $\beta_{socialSupport_i} \neq 0$
 
 </details>
 </div>
